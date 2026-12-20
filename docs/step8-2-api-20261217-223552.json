@@ -1,0 +1,94 @@
+{
+  "time": "2026-12-17T22:35:52.350602+08:00",
+  "version": "1.5.0",
+  "unit_tests_passed": 14,
+  "invalid": {
+    "missing_file": 422,
+    "empty": 400,
+    "invalid": 422,
+    "bad_language": 422,
+    "silence": 422,
+    "over_30s": 422,
+    "over_10MiB": 413,
+    "flac_as_wav": 422
+  },
+  "results": [
+    {
+      "text": "開放時間早上九點至下午五點。",
+      "language_hint": "auto",
+      "audio_seconds": 5.616,
+      "transcribe_ms": 1454.8,
+      "load_ms": 24987.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "zh.mp3",
+      "http_ms": 26449.9
+    },
+    {
+      "text": "The tribal chieftain called for the boy, and presented him with fifty pieces of gold.",
+      "language_hint": "auto",
+      "audio_seconds": 7.176,
+      "transcribe_ms": 1012.7,
+      "load_ms": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "en.mp3",
+      "http_ms": 1021.0
+    },
+    {
+      "text": "うちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+      "language_hint": "auto",
+      "audio_seconds": 7.224,
+      "transcribe_ms": 1243.8,
+      "load_ms": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "ja.mp3",
+      "http_ms": 1252.2
+    },
+    {
+      "text": "開放時間早上九點至下午五點。",
+      "language_hint": "zh",
+      "audio_seconds": 5.616,
+      "transcribe_ms": 570.9,
+      "load_ms": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "zh.wav",
+      "http_ms": 586.2
+    },
+    {
+      "text": "The tribal chieftain called for the boy, and presented him with fifty pieces of gold.",
+      "language_hint": "en",
+      "audio_seconds": 7.176,
+      "transcribe_ms": 988.0,
+      "load_ms": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "en.wav",
+      "http_ms": 1575.4
+    },
+    {
+      "text": "うちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+      "language_hint": "ja",
+      "audio_seconds": 7.224,
+      "transcribe_ms": 1255.8,
+      "load_ms": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "ja.wav",
+      "http_ms": 2237.5
+    }
+  ],
+  "passed": true,
+  "invalid_did_not_load_model": true,
+  "health_during_load_ms": 12.5,
+  "model_reused": true,
+  "chat": "您提到收到损坏的蓝牙耳机，但当前对话中没有记录您之前购买过该商品或相关订单信息。请确认您是否在平台有相关订单，或提供订单号以便我们进一步协助。",
+  "stream": {
+    "deltas": 9,
+    "message": "您刚才提到收到损坏的蓝牙耳机。",
+    "model": "qwen3:4b"
+  },
+  "server_stopped": true
+}

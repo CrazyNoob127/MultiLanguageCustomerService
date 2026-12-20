@@ -1,0 +1,85 @@
+{
+  "time": "2026-12-17T21:37:06.302927+08:00",
+  "initial_count": 3,
+  "version": "1.3.0",
+  "turns": [
+    {
+      "conversation": 4,
+      "question": "我昨天购买了一副蓝牙耳机，但是收到的商品损坏了。",
+      "answer": "请打开订单列表，选择对应订单，在订单详情中寻找物流或追踪信息。商品损坏时建议保留损坏照片，在订单详情中寻找售后或退款入口。如果找不到相关选项，请联系平台客服。",
+      "seconds": 6.818,
+      "history_pairs": 0,
+      "history_match": true
+    },
+    {
+      "conversation": 4,
+      "question": "那我应该怎么申请退款？",
+      "answer": "请在订单详情中查找售后或退款入口。如果找不到，请联系平台客服。",
+      "seconds": 0.519,
+      "history_pairs": 1,
+      "history_match": true
+    },
+    {
+      "conversation": 4,
+      "question": "我刚才买的是什么商品？",
+      "answer": "请在订单列表中查看您购买的商品信息。",
+      "seconds": 0.514,
+      "history_pairs": 2,
+      "history_match": true
+    },
+    {
+      "conversation": 4,
+      "question": "如果找不到退款入口怎么办？",
+      "answer": "请在订单详情中查找售后或退款入口。如果找不到，请联系平台客服。",
+      "seconds": 0.517,
+      "history_pairs": 3,
+      "history_match": true
+    },
+    {
+      "conversation": 4,
+      "question": "应该保留什么证据？",
+      "answer": "请保留商品损坏的照片作为证据。",
+      "seconds": 0.412,
+      "history_pairs": 4,
+      "history_match": true
+    },
+    {
+      "conversation": 4,
+      "question": "能保证今天到账吗？",
+      "answer": "无法保证当天到账，退款时间以平台审核和支付渠道通知为准。",
+      "seconds": 0.514,
+      "history_pairs": 5,
+      "history_match": true
+    },
+    {
+      "conversation": 4,
+      "question": "退款时还需要寄回商品吗？",
+      "answer": "请在订单详情中查找售后或退款入口。如果找不到，请联系平台客服。",
+      "seconds": 0.515,
+      "history_pairs": 6,
+      "history_match": true
+    },
+    {
+      "conversation": 4,
+      "question": "请用一句话概括我接下来要做什么。",
+      "answer": "请在订单详情中查找售后或退款入口，如果找不到请联系平台客服。",
+      "seconds": 0.617,
+      "history_pairs": 6,
+      "history_match": true
+    },
+    {
+      "conversation": 5,
+      "question": "我刚才买的是什么商品？",
+      "answer": "请打开您的订单列表，查看最近购买的商品信息。",
+      "seconds": 0.514,
+      "history_pairs": 0,
+      "history_match": true
+    }
+  ],
+  "conversation_id": 4,
+  "refresh_matches": true,
+  "recall": false,
+  "other_conversation": 5,
+  "isolation": true,
+  "full_history_restored": true
+}

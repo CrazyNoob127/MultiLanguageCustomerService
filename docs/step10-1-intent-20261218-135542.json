@@ -1,0 +1,1605 @@
+{
+  "time": "2026-12-18T13:55:42.769571+08:00",
+  "purpose": "人工编写的功能回归用例，不计入自采样本或模型准确率评估。",
+  "endpoint": "POST /ai/intent",
+  "units": {
+    "run": 24,
+    "passed": true,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "group": "direct",
+      "input": {
+        "message": "我的订单到哪里了？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 19.544,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "Where's my order?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 2.031,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "荷物はいつ届きますか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.614,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "Where can I track my order?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.397,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "在哪里查看物流进度？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.239,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "配送状況はどこで確認できますか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.354,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "我的訂單到哪了？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.306,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "耳机坏了想申请退款。"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.235,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "My parcel arrived damaged."
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.117,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "箱を開けたら商品が壊れていました。"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.066,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "收到损坏的商品怎么申请退款？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.869,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "How do I request a refund for a damaged item?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.664,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "届いた商品が破損しています。返金を申請するにはどうすればいいですか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.249,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "我想申请退款"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.142,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "Can I get my money back?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.504,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "払い戻しをお願いします。"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.312,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "快递没到，怎么申请退款？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.108,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "My package hasn't arrived. How can I request a refund?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.182,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "荷物がまだ届きません。返金申請できますか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_request",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.12,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "退款還沒到帳。"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.471,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "I haven't received my refund yet."
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.342,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "返金はいつになりますか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.113,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "退货后退款多久到账？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.188,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "When will my refund arrive after a return?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.159,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "返品後、返金されるまで何日かかりますか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.329,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "ＲＥＦＵＮＤ　ＳＴＡＴＵＳ"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.028,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "退货前需要确认什么？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.162,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "What should I check before returning an item?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.042,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "返品する前に何を確認すればいいですか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.104,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "坏了的商品要寄回吗？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.333,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "Do I need to send it back for a refund?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.251,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "返品の前に何が必要ですか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.19,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "不良品を返送する前に何を確認しますか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "return_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.087,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "之前提到的是什么商品？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.159,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "What item did I say was broken?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.516,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "先ほど何を買ったと言いましたか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.274,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "前に何を注文しましたか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.153,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "さっき言った商品はどれですか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.057,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "我刚才买了哪款耳机？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "history_recall",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.039,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "在哪领优惠券？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.367,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "I need a soundtrack"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.205,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "購入する前に何を確認すべきですか？"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.127,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "営業時間を教えてください。"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.062,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "How do I change my address?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.041,
+      "passed": true
+    },
+    {
+      "group": "direct",
+      "input": {
+        "message": "🎧"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.181,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "How long will it take?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.055,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "どのくらいかかりますか？",
+        "history": [
+          {
+            "role": "user",
+            "content": "I applied for a refund."
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.045,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "返金を申請したいです。"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.064,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "Where is my order?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.597,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "破損しました",
+        "history": [
+          {
+            "role": "user",
+            "content": "I need a refund"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.404,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "然后呢？",
+        "history": [
+          {
+            "role": "user",
+            "content": "配送状況を教えて"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.275,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退货"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "return_item",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "return_item",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.233,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "营业时间是什么？",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.096,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "然后呢？",
+        "history": [
+          {
+            "role": "user",
+            "content": "你好"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.109,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我之前说了什么？"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.324,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "查物流"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.044,
+      "passed": true
+    },
+    {
+      "group": "language",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          },
+          {
+            "role": "user",
+            "content": "荷物はどこ？"
+          },
+          {
+            "role": "assistant",
+            "content": "Please request a refund."
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.037,
+      "passed": true
+    },
+    {
+      "group": "language",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          },
+          {
+            "role": "user",
+            "content": "荷物はどこ？"
+          },
+          {
+            "role": "assistant",
+            "content": "Please request a refund."
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.337,
+      "passed": true
+    },
+    {
+      "group": "language",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          },
+          {
+            "role": "user",
+            "content": "荷物はどこ？"
+          },
+          {
+            "role": "assistant",
+            "content": "Please request a refund."
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.274,
+      "passed": true
+    },
+    {
+      "group": "incomplete",
+      "input": {
+        "message": "那要多久？",
+        "history": []
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.5,
+      "passed": true
+    },
+    {
+      "group": "incomplete",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.272,
+      "passed": true
+    },
+    {
+      "group": "incomplete",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          },
+          {
+            "role": "user",
+            "content": "查询物流"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.118,
+      "passed": true
+    },
+    {
+      "group": "limits",
+      "input": "4000 history chars",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "refund_status",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "refund_status",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.125,
+      "passed": true
+    },
+    {
+      "group": "limits",
+      "input": "4001 history chars",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.039,
+      "passed": true
+    },
+    {
+      "group": "limits",
+      "input": "10000 message chars",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 3.097,
+      "passed": true
+    },
+    {
+      "group": "limits",
+      "input": "6 history pairs",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "actual": {
+        "intent": "tracking",
+        "source": "history",
+        "method": "rules_v1"
+      },
+      "elapsed_ms": 1.221,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "missing",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.439,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "empty",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.175,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "blank",
+      "expected_status": 400,
+      "actual_status": 400,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.287,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "too long",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.286,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "7 history pairs",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 0.928,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "illegal role",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.021,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "unknown language",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.084,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "incorrect type",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.023,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "upstream_post_calls": 0,
+  "stopped": true,
+  "counts": {
+    "direct": 45,
+    "context": 11,
+    "language": 3,
+    "incomplete": 3,
+    "limits": 4,
+    "invalid": 8
+  },
+  "total": 74,
+  "passed_count": 74
+}

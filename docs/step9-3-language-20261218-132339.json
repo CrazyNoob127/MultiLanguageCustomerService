@@ -1,0 +1,147 @@
+{
+  "time": "2026-12-18T13:23:39.040672+08:00",
+  "checks": [
+    "AI model available",
+    "new conversation empty",
+    "localized samples en",
+    "localized samples ja",
+    "localized samples zh",
+    "click fills draft without sending",
+    "switch preserves sample and speech language",
+    "round 1 edited message and control lock",
+    "round 1 incremental display",
+    "round 1 saved once and rendered",
+    "round 1 correct model context",
+    "round 1 selected system instruction",
+    "switch during stream takes effect next turn",
+    "round 2 edited message and control lock",
+    "round 2 incremental display",
+    "round 2 saved once and rendered",
+    "round 2 correct model context",
+    "round 2 selected system instruction",
+    "restored 4 messages after refresh",
+    "persisted Japanese selection",
+    "round 3 edited message and control lock",
+    "round 3 incremental display",
+    "round 3 saved once and rendered",
+    "round 3 correct model context",
+    "round 3 selected system instruction",
+    "restored 6 messages after refresh",
+    "Chinese audio under English UI",
+    "round 4 edited message and control lock",
+    "round 4 incremental display",
+    "round 4 saved once and rendered",
+    "round 4 correct model context",
+    "round 4 selected system instruction",
+    "restored 8 messages after refresh",
+    "non-stream API zh"
+  ],
+  "uploads": [
+    {
+      "format": "MP3",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 5.622
+    }
+  ],
+  "results": [
+    {
+      "question": "我收到的蓝牙耳机坏了。收到损坏的商品怎么申请退款？",
+      "controlsLocked": true,
+      "elapsed_ms": 7006,
+      "language": "en",
+      "changed_during_stream": "ja",
+      "first_ms": 6305,
+      "updates": 43,
+      "error": null,
+      "answer": "To apply for a refund for damaged goods, please take photos of the damaged item and go to the order details page to initiate a refund request. If you cannot find the refund option, contact platform customer service directly.",
+      "ids": [
+        83,
+        84
+      ],
+      "language_ok": true
+    },
+    {
+      "question": "What product did I just say was damaged? What evidence should I keep?",
+      "controlsLocked": true,
+      "elapsed_ms": 703,
+      "language": "ja",
+      "changed_during_stream": null,
+      "first_ms": 242,
+      "updates": 28,
+      "error": null,
+      "answer": "您刚才提到蓝牙耳机坏了。请保留损坏商品的照片，在订单详情中申请退款。如果找不到退款入口，联系平台客服。",
+      "ids": [
+        85,
+        86
+      ],
+      "language_ok": false
+    },
+    {
+      "question": "配送状況はどこで確認できますか？",
+      "controlsLocked": true,
+      "elapsed_ms": 743,
+      "language": "zh",
+      "changed_during_stream": null,
+      "first_ms": 246,
+      "updates": 28,
+      "error": null,
+      "answer": "您刚才提到蓝牙耳机坏了。请保留损坏商品的照片，在订单详情中申请退款。如果找不到退款入口，联系平台客服。",
+      "ids": [
+        87,
+        88
+      ],
+      "language_ok": true
+    },
+    {
+      "question": "自提点開放時間早上九點至下午五點。我下午四点到，是否还在这个时间范围内？",
+      "controlsLocked": true,
+      "elapsed_ms": 693,
+      "language": "en",
+      "changed_during_stream": null,
+      "first_ms": 257,
+      "updates": 28,
+      "error": null,
+      "answer": "您刚才提到自提点开放时间是早上九点至下午五点。您下午四点到，还在这个时间范围内。",
+      "ids": [
+        89,
+        90
+      ],
+      "language_ok": false
+    }
+  ],
+  "passed": false,
+  "model": "qwen3:4b",
+  "python_passed": 16,
+  "java_passed": 10,
+  "java_skipped": 1,
+  "examples": {
+    "en": [
+      "Where can I track my order?",
+      "How do I request a refund for a damaged item?",
+      "What should I check before returning an item?"
+    ],
+    "ja": [
+      "配送状況はどこで確認できますか？",
+      "届いた商品が破損しています。返金を申請するにはどうすればいいですか？",
+      "返品する前に何を確認すればいいですか？"
+    ],
+    "zh": [
+      "在哪里查看物流进度？",
+      "收到损坏的商品怎么申请退款？",
+      "退货前需要确认什么？"
+    ]
+  },
+  "initial_conversations": 12,
+  "conversation_id": 13,
+  "speech_language": "zh",
+  "transcript": "開放時間早上九點至下午五點。",
+  "asr_ms": 24970,
+  "follow_up_product": true,
+  "legacy": {
+    "zh": "建议在订单列表中打开对应订单详情，查看物流信息。",
+    "ja": "You can check the shipping status in the order details of your order list."
+  },
+  "error": "Traceback (most recent call last):\n  File \"<string>\", line 276, in <module>\n    try:run_browser(ws,tmp)\n        ~~~~~~~~~~~^^^^^^^^\n  File \"<string>\", line 253, in run_browser\n    check('non-stream API '+expected,matches(answer,expected))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 17, in check\n    if not condition:raise AssertionError(test)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: non-stream API ja\n",
+  "services_stopped": true
+}

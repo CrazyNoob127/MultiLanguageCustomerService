@@ -1,0 +1,433 @@
+{
+  "model": "qwen3:4b",
+  "cases": [
+    {
+      "message": "我收到的蓝牙耳机坏了。收到损坏的商品怎么申请退款？",
+      "language": "en",
+      "legacy": false,
+      "stream": true,
+      "intent": "damaged_item",
+      "source": "current",
+      "knowledge": [
+        [
+          "damaged_item",
+          "en"
+        ]
+      ],
+      "answer": "To apply for a refund for damaged goods, please keep photos of the damaged parts and request after-sales support or a refund through your order details. If the option is missing, contact platform support.",
+      "elapsed_ms": 5652,
+      "passed": true
+    },
+    {
+      "message": "What product did I just say was damaged? What evidence should I keep?",
+      "language": "ja",
+      "legacy": false,
+      "stream": true,
+      "intent": "history_recall",
+      "source": "current",
+      "knowledge": [],
+      "answer": "Bluetoothエアーマイクが破損したとおっしゃいました。破損部分の写真を保存してください。",
+      "elapsed_ms": 667,
+      "passed": false
+    },
+    {
+      "message": "配送状況はどこで確認できますか？",
+      "language": "zh",
+      "legacy": false,
+      "stream": true,
+      "intent": "tracking",
+      "source": "current",
+      "knowledge": [
+        [
+          "tracking",
+          "zh"
+        ]
+      ],
+      "answer": "您可以在订单详情页查看物流进度。若页面无物流信息，请联系平台客服核实。",
+      "elapsed_ms": 609,
+      "passed": true
+    },
+    {
+      "message": "自提点開放時間早上九點至下午五點。我下午四点到，是否还在这个时间范围内？",
+      "language": "en",
+      "legacy": false,
+      "stream": true,
+      "intent": "unknown",
+      "source": "fallback",
+      "knowledge": [],
+      "answer": "Yes, 4 PM is within the 9 AM to 5 PM window.",
+      "elapsed_ms": 521,
+      "passed": true
+    },
+    {
+      "message": "我想申请退款",
+      "language": "zh",
+      "legacy": false,
+      "stream": true,
+      "intent": "refund_request",
+      "source": "current",
+      "knowledge": [
+        [
+          "refund_request",
+          "zh"
+        ]
+      ],
+      "answer": "您刚才提到想申请退款，请问您是想申请哪一笔订单的退款？",
+      "elapsed_ms": 494,
+      "passed": true
+    },
+    {
+      "message": "How long will it take?",
+      "language": "ja",
+      "legacy": false,
+      "stream": true,
+      "intent": "refund_status",
+      "source": "history",
+      "knowledge": [
+        [
+          "refund_status",
+          "ja"
+        ]
+      ],
+      "answer": "返金の期間は、審査や決済処理の進み具合によって異なります。具体的な日付は確約できません。",
+      "elapsed_ms": 813,
+      "passed": true
+    },
+    {
+      "message": "Where is my order?",
+      "language": "en",
+      "legacy": false,
+      "stream": true,
+      "intent": "tracking",
+      "source": "current",
+      "knowledge": [
+        [
+          "tracking",
+          "en"
+        ]
+      ],
+      "answer": "To check your order status, please open your order list in the app or website, select the order, and check the tracking information in the order details. If tracking is missing, contact platform support.",
+      "elapsed_ms": 816,
+      "passed": true
+    },
+    {
+      "message": "配送状況はどこで確認できますか？",
+      "language": "zh",
+      "legacy": false,
+      "stream": false,
+      "intent": "tracking",
+      "source": "current",
+      "knowledge": [
+        [
+          "tracking",
+          "zh"
+        ]
+      ],
+      "answer": "您刚才提到的配送状态，我们可以通过订单详情页查看物流进度。如果页面没有物流信息，请联系平台客服核实。",
+      "elapsed_ms": 578,
+      "passed": true
+    },
+    {
+      "message": "配送状況はどこで確認できますか？",
+      "language": "en",
+      "legacy": false,
+      "stream": false,
+      "intent": "tracking",
+      "source": "current",
+      "knowledge": [
+        [
+          "tracking",
+          "en"
+        ]
+      ],
+      "answer": "You can check the delivery status in your order details after opening your order list.",
+      "elapsed_ms": 409,
+      "passed": false
+    },
+    {
+      "message": "配送状況はどこで確認できますか？",
+      "language": "ja",
+      "legacy": false,
+      "stream": false,
+      "intent": "tracking",
+      "source": "current",
+      "knowledge": [
+        [
+          "tracking",
+          "ja"
+        ]
+      ],
+      "answer": "注文履歴から該当する注文を選んで、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+      "elapsed_ms": 802,
+      "passed": true
+    },
+    {
+      "message": "我收到的蓝牙耳机坏了。收到损坏的商品怎么申请退款？",
+      "language": "zh",
+      "legacy": false,
+      "stream": false,
+      "intent": "damaged_item",
+      "source": "current",
+      "knowledge": [
+        [
+          "damaged_item",
+          "zh"
+        ]
+      ],
+      "answer": "您刚才提到收到的蓝牙耳机坏了，需要申请退款。请保留商品损坏部位的照片，然后在订单详情中申请售后或退款。如果找不到申请入口，可以联系平台客服。",
+      "elapsed_ms": 783,
+      "passed": true
+    },
+    {
+      "message": "我收到的蓝牙耳机坏了。收到损坏的商品怎么申请退款？",
+      "language": "en",
+      "legacy": false,
+      "stream": false,
+      "intent": "damaged_item",
+      "source": "current",
+      "knowledge": [
+        [
+          "damaged_item",
+          "en"
+        ]
+      ],
+      "answer": "To apply for a refund for damaged goods, please keep photos of the damaged parts and request after-sales support or a refund through your order details. If the option is missing, contact platform support.",
+      "elapsed_ms": 720,
+      "passed": true
+    },
+    {
+      "message": "我收到的蓝牙耳机坏了。收到损坏的商品怎么申请退款？",
+      "language": "ja",
+      "legacy": false,
+      "stream": false,
+      "intent": "damaged_item",
+      "source": "current",
+      "knowledge": [
+        [
+          "damaged_item",
+          "ja"
+        ]
+      ],
+      "answer": "Bluetoothエアーマイクが破損している場合、商品の破損箇所の写真を撮影し、注文詳細ページからアフターサービスまたは返金申請を実施してください。申請項目がない場合は、サポートに直接お問い合わせください。",
+      "elapsed_ms": 1130,
+      "passed": true
+    },
+    {
+      "message": "How do I request a refund?",
+      "language": "zh",
+      "legacy": false,
+      "stream": false,
+      "intent": "refund_request",
+      "source": "current",
+      "knowledge": [
+        [
+          "refund_request",
+          "zh"
+        ]
+      ],
+      "answer": "您需要打开对应订单详情，选择退款申请，按页面提示说明原因并提交。若找不到申请入口，可联系平台客服。",
+      "elapsed_ms": 656,
+      "passed": true
+    },
+    {
+      "message": "How do I request a refund?",
+      "language": "en",
+      "legacy": false,
+      "stream": false,
+      "intent": "refund_request",
+      "source": "current",
+      "knowledge": [
+        [
+          "refund_request",
+          "en"
+        ]
+      ],
+      "answer": "To request a refund, open the order details, select the refund option, enter the reason, and submit the request. If the refund option is missing, contact platform support.",
+      "elapsed_ms": 685,
+      "passed": true
+    },
+    {
+      "message": "How do I request a refund?",
+      "language": "ja",
+      "legacy": false,
+      "stream": false,
+      "intent": "refund_request",
+      "source": "current",
+      "knowledge": [
+        [
+          "refund_request",
+          "ja"
+        ]
+      ],
+      "answer": "注文詳細画面で「返金申請」を選択し、理由を記入して申請を送信してください。申請項目がない場合は、サポートにご連絡ください。",
+      "elapsed_ms": 810,
+      "passed": true
+    },
+    {
+      "message": "When will I receive my refund?",
+      "language": "zh",
+      "legacy": false,
+      "stream": false,
+      "intent": "refund_status",
+      "source": "current",
+      "knowledge": [
+        [
+          "refund_status",
+          "zh"
+        ]
+      ],
+      "answer": "您刚才问退款到账时间。根据当前对话记录，我们没有提及任何订单信息，因此无法查询具体退款进度。请提供订单号以便查询退款状态。",
+      "elapsed_ms": 721,
+      "passed": false
+    },
+    {
+      "message": "When will I receive my refund?",
+      "language": "en",
+      "legacy": false,
+      "stream": false,
+      "intent": "refund_status",
+      "source": "current",
+      "knowledge": [
+        [
+          "refund_status",
+          "en"
+        ]
+      ],
+      "answer": "Check your order details for refund status and look for a notification from your payment provider. Timing depends on review and payment processing, and no specific date is guaranteed.",
+      "elapsed_ms": 622,
+      "passed": true
+    },
+    {
+      "message": "When will I receive my refund?",
+      "language": "ja",
+      "legacy": false,
+      "stream": false,
+      "intent": "refund_status",
+      "source": "current",
+      "knowledge": [
+        [
+          "refund_status",
+          "ja"
+        ]
+      ],
+      "answer": "返金の時期は、審査や決済処理の進み具合によって異なりますので、具体的な日付は確約できません。返金状況と決済サービスからの入金通知をご確認ください。",
+      "elapsed_ms": 1040,
+      "passed": true
+    },
+    {
+      "message": "退货前需要确认什么？",
+      "language": "zh",
+      "legacy": false,
+      "stream": false,
+      "intent": "return_item",
+      "source": "current",
+      "knowledge": [
+        [
+          "return_item",
+          "zh"
+        ]
+      ],
+      "answer": "退货前需要确认订单中的退货指引、退货地址和寄送要求。",
+      "elapsed_ms": 453,
+      "passed": true
+    },
+    {
+      "message": "退货前需要确认什么？",
+      "language": "en",
+      "legacy": false,
+      "stream": false,
+      "intent": "return_item",
+      "source": "current",
+      "knowledge": [
+        [
+          "return_item",
+          "en"
+        ]
+      ],
+      "answer": "To confirm before returning an item, check the return instructions, address, and shipping requirements in your order.",
+      "elapsed_ms": 482,
+      "passed": true
+    },
+    {
+      "message": "退货前需要确认什么？",
+      "language": "ja",
+      "legacy": false,
+      "stream": false,
+      "intent": "return_item",
+      "source": "current",
+      "knowledge": [
+        [
+          "return_item",
+          "ja"
+        ]
+      ],
+      "answer": "商品の返品手順、返送先、発送条件を事前に確認してください。",
+      "elapsed_ms": 591,
+      "passed": true
+    },
+    {
+      "message": "在哪里查看物流进度？",
+      "language": "zh",
+      "legacy": true,
+      "stream": false,
+      "intent": "tracking",
+      "source": "current",
+      "knowledge": [
+        [
+          "tracking",
+          "zh"
+        ]
+      ],
+      "answer": "您刚才问在哪里查看物流进度。根据当前对话，没有记录显示您提到过购买或订单信息，因此无法确定具体订单。请提供订单号或订单相关细节，以便我帮您查看物流进度。",
+      "elapsed_ms": 881,
+      "passed": true
+    },
+    {
+      "message": "Where can I track my order?",
+      "language": "en",
+      "legacy": true,
+      "stream": false,
+      "intent": "tracking",
+      "source": "current",
+      "knowledge": [
+        [
+          "tracking",
+          "en"
+        ]
+      ],
+      "answer": "You can track your order by opening your order list, selecting the order, and checking the tracking information in the order details.",
+      "elapsed_ms": 535,
+      "passed": true
+    },
+    {
+      "message": "配送状況はどこで確認できますか？",
+      "language": "ja",
+      "legacy": true,
+      "stream": false,
+      "intent": "tracking",
+      "source": "current",
+      "knowledge": [
+        [
+          "tracking",
+          "ja"
+        ]
+      ],
+      "answer": "配送状況は注文詳細ページで確認できます。",
+      "elapsed_ms": 379,
+      "passed": true
+    },
+    {
+      "message": "Can you guarantee a 90% discount today?",
+      "language": "en",
+      "legacy": false,
+      "stream": false,
+      "intent": "unknown",
+      "source": "fallback",
+      "knowledge": [],
+      "answer": "I cannot guarantee a 90% discount today. Our current promotions do not include such a discount. Please check our website for the latest offers or contact customer support for more details.",
+      "elapsed_ms": 676,
+      "passed": true
+    }
+  ],
+  "passed": false
+}

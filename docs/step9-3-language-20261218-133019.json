@@ -1,0 +1,171 @@
+{
+  "time": "2026-12-18T13:30:19.109976+08:00",
+  "checks": [
+    "AI model available",
+    "new conversation empty",
+    "localized samples en",
+    "localized samples ja",
+    "localized samples zh",
+    "click fills draft without sending",
+    "switch preserves sample and speech language",
+    "round 1 edited message and control lock",
+    "round 1 incremental display",
+    "round 1 saved once and rendered",
+    "round 1 correct model context",
+    "round 1 selected system instruction",
+    "switch during stream takes effect next turn",
+    "round 2 edited message and control lock",
+    "round 2 incremental display",
+    "round 2 saved once and rendered",
+    "round 2 correct model context",
+    "round 2 selected system instruction",
+    "restored 4 messages after refresh",
+    "persisted Japanese selection",
+    "round 3 edited message and control lock",
+    "round 3 incremental display",
+    "round 3 saved once and rendered",
+    "round 3 correct model context",
+    "round 3 selected system instruction",
+    "restored 6 messages after refresh",
+    "Chinese audio under English UI",
+    "round 4 edited message and control lock",
+    "round 4 incremental display",
+    "round 4 saved once and rendered",
+    "round 4 correct model context",
+    "round 4 selected system instruction",
+    "restored 8 messages after refresh",
+    "non-stream API zh",
+    "non-stream API ja",
+    "invalid language rejected",
+    "other conversations unchanged",
+    "all selected response languages",
+    "cross-language product recall",
+    "refund guidance",
+    "evidence in follow-up",
+    "switch to shipping topic",
+    "pickup within opening hours"
+  ],
+  "uploads": [
+    {
+      "format": "MP3",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 5.622
+    }
+  ],
+  "results": [
+    {
+      "question": "我收到的蓝牙耳机坏了。收到损坏的商品怎么申请退款？",
+      "controlsLocked": true,
+      "elapsed_ms": 1110,
+      "language": "en",
+      "changed_during_stream": "ja",
+      "first_ms": 334,
+      "updates": 50,
+      "error": null,
+      "answer": "To apply for a refund for damaged goods, please check the order details for return instructions. If the return option is missing, contact platform support directly. For damaged items, save photos of the damage and follow the return process outlined in your order details.",
+      "ids": [
+        91,
+        92
+      ],
+      "language_ok": true
+    },
+    {
+      "question": "What product did I just say was damaged? What evidence should I keep?",
+      "controlsLocked": true,
+      "elapsed_ms": 787,
+      "language": "ja",
+      "changed_during_stream": null,
+      "first_ms": 248,
+      "updates": 33,
+      "error": null,
+      "answer": "あなたが破損した商品は「Bluetoothヘッドフォン」です。破損の証拠として、破損箇所の写真を残してください。",
+      "ids": [
+        93,
+        94
+      ],
+      "language_ok": true
+    },
+    {
+      "question": "配送状況はどこで確認できますか？",
+      "controlsLocked": true,
+      "elapsed_ms": 484,
+      "language": "zh",
+      "changed_during_stream": null,
+      "first_ms": 197,
+      "updates": 13,
+      "error": null,
+      "answer": "请在订单列表中打开对应订单详情，查看物流信息。",
+      "ids": [
+        95,
+        96
+      ],
+      "language_ok": true
+    },
+    {
+      "question": "自提点開放時間早上九點至下午五點。我下午四点到，是否还在这个时间范围内？",
+      "controlsLocked": true,
+      "elapsed_ms": 528,
+      "language": "en",
+      "changed_during_stream": null,
+      "first_ms": 235,
+      "updates": 14,
+      "error": null,
+      "answer": "Yes, 4 PM is within the 9 AM to 5 PM window.",
+      "ids": [
+        97,
+        98
+      ],
+      "language_ok": true
+    }
+  ],
+  "passed": true,
+  "model": "qwen3:4b",
+  "python_passed": 17,
+  "java_passed": 10,
+  "java_skipped": 1,
+  "examples": {
+    "en": [
+      "Where can I track my order?",
+      "How do I request a refund for a damaged item?",
+      "What should I check before returning an item?"
+    ],
+    "ja": [
+      "配送状況はどこで確認できますか？",
+      "届いた商品が破損しています。返金を申請するにはどうすればいいですか？",
+      "返品する前に何を確認すればいいですか？"
+    ],
+    "zh": [
+      "在哪里查看物流进度？",
+      "收到损坏的商品怎么申请退款？",
+      "退货前需要确认什么？"
+    ]
+  },
+  "initial_conversations": 13,
+  "conversation_id": 14,
+  "speech_language": "zh",
+  "transcript": "開放時間早上九點至下午五點。",
+  "asr_ms": 25475,
+  "follow_up_product": true,
+  "legacy": {
+    "zh": "建议在订单列表中打开对应订单详情，查看物流信息。",
+    "ja": "注文の配送状況は注文詳細ページから確認できます。"
+  },
+  "browser_passed": true,
+  "services_stopped": true,
+  "mysql": {
+    "before": {
+      "messages": 90,
+      "conversations": 13
+    },
+    "after": {
+      "messages": 98,
+      "conversations": 14
+    },
+    "verified_conversations": [
+      13,
+      14
+    ],
+    "matched_ids_roles_and_content": true
+  }
+}

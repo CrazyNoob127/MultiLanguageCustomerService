@@ -1,0 +1,52 @@
+# ========== 依赖与构建产物 ==========
+node_modules/
+dist/
+dist-ssr/
+target/
+build/
+out/
+*.class
+
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# ========== Java / Maven ==========
+.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+
+# ========== 日志与临时文件 ==========
+*.log
+logs/
+tmp/
+*.tmp
+*.bak
+*.swp
+
+# ========== 编辑器与系统文件 ==========
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.suo
+.DS_Store
+Thumbs.db
+
+# ========== 本地敏感配置 ==========
+.env
+.env.*
+application-local.yml
+application-local.properties
+
+# ========== 大体积外部资源（放在仓库外，按 README 自行准备） ==========
+offical_code/
+data/
+document/
+models/

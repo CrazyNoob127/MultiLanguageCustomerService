@@ -1,0 +1,70 @@
+[
+  {
+    "file": "ja.mp3",
+    "asr": {
+      "text": "うちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+      "languageHint": "ja",
+      "audioSeconds": 7.224,
+      "transcribeMs": 5071.7,
+      "loadMs": 109758.9,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda"
+    },
+    "classification": {
+      "intent": "unknown",
+      "source": "fallback",
+      "method": "rules_v1"
+    }
+  },
+  {
+    "file": "en-damage.wav",
+    "asr": {
+      "text": "How do I request a refund for a damaged item?",
+      "languageHint": "en",
+      "audioSeconds": 3.715,
+      "transcribeMs": 1722.8,
+      "loadMs": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda"
+    },
+    "classification": {
+      "intent": "damaged_item",
+      "source": "current",
+      "method": "rules_v1"
+    }
+  },
+  {
+    "file": "zh-status.wav",
+    "asr": {
+      "text": "我的退款什么时候可以到账？",
+      "languageHint": "zh",
+      "audioSeconds": 3.742,
+      "transcribeMs": 1177.5,
+      "loadMs": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda"
+    },
+    "classification": {
+      "intent": "refund_status",
+      "source": "current",
+      "method": "rules_v1"
+    }
+  },
+  {
+    "file": "zh-tracking.wav",
+    "asr": {
+      "text": "请问我在哪里可以查看订单的物流进度？",
+      "languageHint": "zh",
+      "audioSeconds": 5.493,
+      "transcribeMs": 1523.0,
+      "loadMs": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda"
+    },
+    "classification": {
+      "intent": "tracking",
+      "source": "current",
+      "method": "rules_v1"
+    }
+  }
+]

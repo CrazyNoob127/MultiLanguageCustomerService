@@ -1,0 +1,57 @@
+{
+  "start": "2026-12-17T21:57:34.411528+08:00",
+  "model": "qwen3:4b",
+  "version": "1.4.0",
+  "streams": [
+    {
+      "question": "我收到了损坏的蓝牙耳机。请说明如何申请退款、要留什么证据、能否保证今天到账。",
+      "answer": "您提到收到损坏的蓝牙耳机。根据平台规则，申请退款需保留损坏商品的照片证据，并在订单详情页面提交售后申请。退款时间以平台审核和支付渠道通知为准，不能保证当天到账。建议先检查订单详情中的售后入口，若找不到可联系平台客服。",
+      "segments": 61,
+      "first_ms": 1493.1,
+      "finish_ms": 1497.1,
+      "forward_ms": 995.2,
+      "before_model_done": false,
+      "history_pairs": 0,
+      "reply_id": 50
+    },
+    {
+      "question": "我刚才提到的商品是什么？",
+      "answer": "您刚才提到的是损坏的蓝牙耳机。",
+      "segments": 9,
+      "first_ms": 411.3,
+      "finish_ms": 412.4,
+      "forward_ms": 192.3,
+      "before_model_done": false,
+      "history_pairs": 1,
+      "reply_id": 52
+    },
+    {
+      "question": "Please explain in English where to check the shipping status of a shipped order.",
+      "answer": "To check the shipping status of a shipped order, please open your order list and click on the order details for the specific order. The shipping information will be displayed there.",
+      "segments": 34,
+      "first_ms": 718.0,
+      "finish_ms": 720.2,
+      "forward_ms": 525.7,
+      "before_model_done": false,
+      "history_pairs": 2,
+      "reply_id": 54
+    }
+  ],
+  "failure_checks": {
+    "eof": {
+      "sse_error": 502,
+      "history_unchanged": true
+    },
+    "upstream-error": {
+      "sse_error": 504,
+      "history_unchanged": true
+    },
+    "mismatch": {
+      "sse_error": 502,
+      "history_unchanged": true
+    },
+    "client_abort_unchanged": false
+  },
+  "conversation_id": 8,
+  "recall_correct": true
+}

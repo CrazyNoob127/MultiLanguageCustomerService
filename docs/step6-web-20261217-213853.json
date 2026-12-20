@@ -1,0 +1,85 @@
+{
+  "time": "2026-12-17T21:38:52.568972+08:00",
+  "initial_count": 5,
+  "version": "1.3.1",
+  "turns": [
+    {
+      "conversation": 6,
+      "question": "我昨天购买了一副蓝牙耳机，但是收到的商品损坏了。",
+      "answer": "您昨天提到购买了蓝牙耳机，但收到的商品损坏了。请保留损坏照片，在订单详情申请售后或退款。",
+      "seconds": 0.822,
+      "history_pairs": 0,
+      "history_match": true
+    },
+    {
+      "conversation": 6,
+      "question": "那我应该怎么申请退款？",
+      "answer": "您需要在订单详情中找到售后申请入口，上传损坏照片后提交退款申请。平台审核通过后，退款将根据支付渠道处理。",
+      "seconds": 0.823,
+      "history_pairs": 1,
+      "history_match": true
+    },
+    {
+      "conversation": 6,
+      "question": "我刚才买的是什么商品？",
+      "answer": "您刚才提到购买了蓝牙耳机，但收到的商品损坏了。",
+      "seconds": 0.521,
+      "history_pairs": 2,
+      "history_match": true
+    },
+    {
+      "conversation": 6,
+      "question": "如果找不到退款入口怎么办？",
+      "answer": "您需要先核实平台退货指引，确认售后申请入口。如果仍找不到，建议联系平台客服获取进一步帮助。",
+      "seconds": 0.618,
+      "history_pairs": 3,
+      "history_match": true
+    },
+    {
+      "conversation": 6,
+      "question": "应该保留什么证据？",
+      "answer": "您需要保留损坏商品的照片作为证据，以便在订单详情中提交售后申请。",
+      "seconds": 0.513,
+      "history_pairs": 4,
+      "history_match": true
+    },
+    {
+      "conversation": 6,
+      "question": "能保证今天到账吗？",
+      "answer": "退款时间以平台审核和支付渠道通知为准，不能保证当天到账。",
+      "seconds": 0.516,
+      "history_pairs": 5,
+      "history_match": true
+    },
+    {
+      "conversation": 6,
+      "question": "退款时还需要寄回商品吗？",
+      "answer": "退款时是否需要寄回商品取决于售后审核结果。建议先核实平台退货指引，确认具体流程后再决定是否寄回商品。",
+      "seconds": 0.718,
+      "history_pairs": 6,
+      "history_match": true
+    },
+    {
+      "conversation": 6,
+      "question": "请用一句话概括我接下来要做什么。",
+      "answer": "您需要先核实平台退货指引，确认售后申请入口，上传损坏商品照片后提交退款申请。",
+      "seconds": 0.718,
+      "history_pairs": 6,
+      "history_match": true
+    },
+    {
+      "conversation": 7,
+      "question": "我刚才买的是什么商品？",
+      "answer": "我刚才买的是什么商品？",
+      "seconds": 0.411,
+      "history_pairs": 0,
+      "history_match": true
+    }
+  ],
+  "conversation_id": 6,
+  "refresh_matches": true,
+  "recall": true,
+  "other_conversation": 7,
+  "isolation": true,
+  "full_history_restored": true
+}

@@ -1,0 +1,230 @@
+{
+  "time": "2026-12-18T20:29:31.53088+08:00",
+  "model": "qwen3:4b",
+  "checks": [
+    "empty new conversation",
+    "zh-tracking.wav ASR response",
+    "zh-tracking.wav local model and original draft",
+    "zh-tracking.wav matched article and language",
+    "1 stored once and rendered",
+    "1 streaming display",
+    "1 language",
+    "1 relevance",
+    "en-damage.wav ASR response",
+    "en-damage.wav local model and original draft",
+    "en-damage.wav matched article and language",
+    "2 stored once and rendered",
+    "2 streaming display",
+    "2 language",
+    "2 relevance",
+    "zh-status.wav ASR response",
+    "zh-status.wav local model and original draft",
+    "zh-status.wav matched article and language",
+    "3 stored once and rendered",
+    "3 streaming display",
+    "3 language",
+    "3 relevance",
+    "restored after refresh",
+    "older conversations unchanged"
+  ],
+  "results": [
+    {
+      "question": "请问我在哪里可以查看订单的物流进度？",
+      "answer": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+      "language": "zh",
+      "audio": "zh-tracking.wav",
+      "mode": "mic",
+      "transcription": {
+        "text": "请问我在哪里可以查看订单的物流进度？",
+        "languageHint": "zh",
+        "audioSeconds": 6.36,
+        "transcribeMs": 2500.5,
+        "loadMs": 0,
+        "model": "Fun-ASR-MLT-Nano-2512",
+        "device": "cuda"
+      },
+      "knowledge_lookup": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "ids": [
+        107,
+        108
+      ],
+      "updates": 21,
+      "first_ms": 8624,
+      "elapsed_ms": 9175,
+      "error": null
+    },
+    {
+      "question": "How do I request a refund for a damaged item?",
+      "answer": "To request a refund for a damaged item, keep photos of the damaged parts and contact platform support for after-sales assistance. If the refund option is missing in your order details, reach out to platform support directly.",
+      "language": "en",
+      "audio": "en-damage.wav",
+      "mode": "file",
+      "transcription": {
+        "text": "How do I request a refund for a damaged item?",
+        "languageHint": "en",
+        "audioSeconds": 3.715,
+        "transcribeMs": 2229.8,
+        "loadMs": 0,
+        "model": "Fun-ASR-MLT-Nano-2512",
+        "device": "cuda"
+      },
+      "knowledge_lookup": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "text": "Keep photos of the damaged parts. Request after-sales support or a refund from the order details. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "ids": [
+        109,
+        110
+      ],
+      "updates": 35,
+      "first_ms": 310,
+      "elapsed_ms": 998,
+      "error": null
+    },
+    {
+      "question": "我的退款什么时候可以到账？",
+      "answer": "返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。注文詳細の返金状況と決済サービスからの入金通知をご確認ください。",
+      "language": "ja",
+      "audio": "zh-status.wav",
+      "mode": "file",
+      "transcription": {
+        "text": "我的退款什么时候可以到账？",
+        "languageHint": "zh",
+        "audioSeconds": 3.742,
+        "transcribeMs": 1479.4,
+        "loadMs": 0,
+        "model": "Fun-ASR-MLT-Nano-2512",
+        "device": "cuda"
+      },
+      "knowledge_lookup": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "ids": [
+        111,
+        112
+      ],
+      "updates": 41,
+      "first_ms": 437,
+      "elapsed_ms": 1304,
+      "error": null
+    }
+  ],
+  "passed": true,
+  "browser_passed": true,
+  "initial_conversations": 15,
+  "audio_source": "Windows offline TTS, virtual mic and upload. No manual edits or training samples.",
+  "preflight": [
+    {
+      "file": "ja.mp3",
+      "asr": {
+        "text": "うちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+        "languageHint": "ja",
+        "audioSeconds": 7.224,
+        "transcribeMs": 5071.7,
+        "loadMs": 109758.9,
+        "model": "Fun-ASR-MLT-Nano-2512",
+        "device": "cuda"
+      },
+      "classification": {
+        "intent": "unknown",
+        "source": "fallback",
+        "method": "rules_v1"
+      }
+    },
+    {
+      "file": "en-damage.wav",
+      "asr": {
+        "text": "How do I request a refund for a damaged item?",
+        "languageHint": "en",
+        "audioSeconds": 3.715,
+        "transcribeMs": 1722.8,
+        "loadMs": 0.0,
+        "model": "Fun-ASR-MLT-Nano-2512",
+        "device": "cuda"
+      },
+      "classification": {
+        "intent": "damaged_item",
+        "source": "current",
+        "method": "rules_v1"
+      }
+    },
+    {
+      "file": "zh-status.wav",
+      "asr": {
+        "text": "我的退款什么时候可以到账？",
+        "languageHint": "zh",
+        "audioSeconds": 3.742,
+        "transcribeMs": 1177.5,
+        "loadMs": 0.0,
+        "model": "Fun-ASR-MLT-Nano-2512",
+        "device": "cuda"
+      },
+      "classification": {
+        "intent": "refund_status",
+        "source": "current",
+        "method": "rules_v1"
+      }
+    },
+    {
+      "file": "zh-tracking.wav",
+      "asr": {
+        "text": "请问我在哪里可以查看订单的物流进度？",
+        "languageHint": "zh",
+        "audioSeconds": 5.493,
+        "transcribeMs": 1523.0,
+        "loadMs": 0.0,
+        "model": "Fun-ASR-MLT-Nano-2512",
+        "device": "cuda"
+      },
+      "classification": {
+        "intent": "tracking",
+        "source": "current",
+        "method": "rules_v1"
+      }
+    }
+  ],
+  "conversation_id": 16,
+  "services_available": true,
+  "mysql": {
+    "matched_ids_roles_and_content": true,
+    "after": {
+      "conversations": 16,
+      "messages": 112
+    },
+    "before": {
+      "conversations": 15,
+      "messages": 106
+    }
+  }
+}

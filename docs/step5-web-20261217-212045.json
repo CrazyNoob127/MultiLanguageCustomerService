@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-17T21:20:37.805196+08:00",
+  "initial_count": 2,
+  "conversation_id": 3,
+  "seconds": 6.597,
+  "messages": [
+    "物流查询测试：已发货的订单在哪里查看配送进度？请用一句中文回答。",
+    "您可以在订单列表中找到已发货的订单，点击进入订单详情查看物流追踪信息。"
+  ],
+  "message_ids": [
+    11,
+    12
+  ],
+  "refresh_matches": true,
+  "offline_alert": "AI 服务暂时不可用",
+  "offline_draft_preserved": true,
+  "offline_history_unchanged": true
+}

@@ -1,0 +1,64 @@
+{
+  "time": "2026-12-18T12:31:20.47128+08:00",
+  "checks": [
+    "default",
+    "high_bitrate",
+    "raw",
+    "raw_high"
+  ],
+  "uploads": [
+    {
+      "format": "WAV",
+      "channels": 1,
+      "rate": 16000,
+      "seconds": 6.18
+    },
+    {
+      "format": "WAV",
+      "channels": 1,
+      "rate": 16000,
+      "seconds": 6.24
+    },
+    {
+      "format": "WAV",
+      "channels": 1,
+      "rate": 16000,
+      "seconds": 6.24
+    },
+    {
+      "format": "WAV",
+      "channels": 1,
+      "rate": 16000,
+      "seconds": 6.24
+    }
+  ],
+  "results": [
+    {
+      "case": "default",
+      "elapsed_ms": 24635,
+      "draft": "保留草稿\n開放時間早上九點至下午五點。",
+      "error": null
+    },
+    {
+      "case": "high_bitrate",
+      "elapsed_ms": 713,
+      "draft": "保留草稿\n菜放時間早上九點至下午五點。",
+      "error": null
+    },
+    {
+      "case": "raw",
+      "elapsed_ms": 816,
+      "draft": "保留草稿\n開放時間早上九點至下午五點。",
+      "error": null
+    },
+    {
+      "case": "raw_high",
+      "elapsed_ms": 712,
+      "draft": "保留草稿\n開放時間早上九點至下午五點。",
+      "error": null
+    }
+  ],
+  "passed": true,
+  "services_stopped": true,
+  "scope": "Chrome 模拟麦克风使用同一段中文样本录制 6.2 秒，各条件一次。raw 关闭自动增益、回声消除和降噪。high 使用 128000 bit/s。通过表示返回非空文字，未评估统一错误率。"
+}

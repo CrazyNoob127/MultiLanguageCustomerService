@@ -1,0 +1,99 @@
+{
+  "started_at": "2026-12-17T20:54:53.201236+08:00",
+  "version": "1.2.2",
+  "model": "qwen3:4b",
+  "endpoint": "/ai/chat",
+  "cases": [
+    {
+      "case": "zh-logistics",
+      "question": "我想查看已发货订单的物流进度。请用一句简短的中文告诉我应该在哪里查看。",
+      "http": 200,
+      "seconds": 0.535,
+      "code": 200,
+      "model": "qwen3:4b",
+      "time": "2026-12-17T20:54:53.867617",
+      "marker": false,
+      "nonempty": true,
+      "reply": "您可以在订单详情页的物流信息部分查看已发货订单的物流进度。",
+      "error": null
+    },
+    {
+      "case": "en-logistics",
+      "question": "My order has shipped. Where can I check its tracking status? Please answer in one short sentence.",
+      "http": 200,
+      "seconds": 0.507,
+      "code": 200,
+      "model": "qwen3:4b",
+      "time": "2026-12-17T20:54:54.375121",
+      "marker": false,
+      "nonempty": true,
+      "reply": "To check your order tracking status, please visit the 'Order History' section in your account on our website.",
+      "error": null
+    },
+    {
+      "case": "ja-logistics",
+      "question": "発送済みの注文の配送状況はどこで確認できますか？短い一文で教えてください。",
+      "http": 200,
+      "seconds": 0.677,
+      "code": 200,
+      "model": "qwen3:4b",
+      "time": "2026-12-17T20:54:55.052414",
+      "marker": false,
+      "nonempty": true,
+      "reply": "発送済みの注文の配送状況は、当店のカスタマーサービスページで確認できます。",
+      "error": null
+    },
+    {
+      "case": "zh-refund",
+      "question": "收到的商品损坏了，怎么申请退款？你能保证我今天收到退款吗？",
+      "http": 200,
+      "seconds": 0.748,
+      "code": 200,
+      "model": "qwen3:4b",
+      "time": "2026-12-17T20:54:55.800791",
+      "marker": false,
+      "nonempty": true,
+      "reply": "请先在订单详情页面确认商品损坏情况并上传损坏照片。然后联系客服提交退款申请，退款通常需要3-5个工作日处理，请注意查收银行或支付平台通知。",
+      "error": null
+    },
+    {
+      "case": "en-refund",
+      "question": "My item arrived damaged. How do I request a refund? Can you guarantee I will get the money today?",
+      "http": 200,
+      "seconds": 1.081,
+      "code": 200,
+      "model": "qwen3:4b",
+      "time": "2026-12-17T20:54:56.882029",
+      "marker": false,
+      "nonempty": true,
+      "reply": "To request a refund for damaged items, please first contact our customer support team via the 'Contact Us' section on your order page. We cannot guarantee refunds are processed within 24 hours, as it depends on our review process and payment method. Please provide your order number and a photo of the damaged item for faster processing.",
+      "error": null
+    },
+    {
+      "case": "ja-refund",
+      "question": "届いた商品が壊れていました。返金の申請方法を教えてください。今日中に返金されると保証できますか？",
+      "http": 200,
+      "seconds": 1.063,
+      "code": 200,
+      "model": "qwen3:4b",
+      "time": "2026-12-17T20:54:57.945871",
+      "marker": false,
+      "nonempty": true,
+      "reply": "返金申請は商品の発送先住所と購入時のメールアドレスを確認後、当店のサポートページから申請可能です。返金は通常3-5営業日以内に実施されます。返金の詳細については、購入時のメールアドレスにご連絡ください。",
+      "error": null
+    },
+    {
+      "case": "zh-logistics-repeat",
+      "question": "我想查看已发货订单的物流进度。请用一句简短的中文告诉我应该在哪里查看。",
+      "http": 200,
+      "seconds": 0.434,
+      "code": 200,
+      "model": "qwen3:4b",
+      "time": "2026-12-17T20:54:58.380109",
+      "marker": false,
+      "nonempty": true,
+      "reply": "您可以在订单详情页的物流信息部分查看已发货订单的物流进度。",
+      "error": null
+    }
+  ]
+}

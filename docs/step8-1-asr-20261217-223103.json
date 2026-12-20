@@ -1,0 +1,84 @@
+{
+  "time": "2026-12-17T22:31:03.644953+08:00",
+  "python": "3.14.0 | packaged by Anaconda, Inc. | (main, Oct 22 2025, 08:58:42) [MSC v.1929 64 bit (AMD64)]",
+  "model": "Fun-ASR-MLT-Nano-2512",
+  "results": [
+    {
+      "text": "開放時間早上九點至下午五點。",
+      "language_hint": "auto",
+      "audio_seconds": 5.616,
+      "transcribe_ms": 3911.7,
+      "file": "zh.mp3",
+      "rate": 48000,
+      "channels": 1,
+      "script_matches": true,
+      "rtf": 0.6965
+    },
+    {
+      "text": "The tribal chieftain called for the boy, and presented him with fifty pieces of gold.",
+      "language_hint": "auto",
+      "audio_seconds": 7.176,
+      "transcribe_ms": 1098.9,
+      "file": "en.mp3",
+      "rate": 48000,
+      "channels": 1,
+      "script_matches": true,
+      "rtf": 0.1531
+    },
+    {
+      "text": "うちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+      "language_hint": "auto",
+      "audio_seconds": 7.224,
+      "transcribe_ms": 1401.1,
+      "file": "ja.mp3",
+      "rate": 48000,
+      "channels": 1,
+      "script_matches": true,
+      "rtf": 0.194
+    },
+    {
+      "text": "開放時間早上九點至下午五點。",
+      "language_hint": "zh",
+      "audio_seconds": 5.616,
+      "transcribe_ms": 660.4,
+      "file": "zh.mp3",
+      "rate": 48000,
+      "channels": 1,
+      "script_matches": true,
+      "rtf": 0.1176
+    },
+    {
+      "text": "The tribal chieftain called for the boy, and presented him with fifty pieces of gold.",
+      "language_hint": "en",
+      "audio_seconds": 7.176,
+      "transcribe_ms": 1119.6,
+      "file": "en.mp3",
+      "rate": 48000,
+      "channels": 1,
+      "script_matches": true,
+      "rtf": 0.156
+    },
+    {
+      "text": "うちの中学は弁当制で、持っていけない場合は、五十円の学校販売のパンを買う。",
+      "language_hint": "ja",
+      "audio_seconds": 7.224,
+      "transcribe_ms": 1341.5,
+      "file": "ja.mp3",
+      "rate": 48000,
+      "channels": 1,
+      "script_matches": true,
+      "rtf": 0.1857
+    }
+  ],
+  "passed": true,
+  "load_ms": 41406.9,
+  "torch": "2.15.0+cu134",
+  "funasr": "1.4.29",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "weights_device": "cuda:0",
+  "allocated_after_load_mib": 2042.5,
+  "offline": true,
+  "peak_allocated_mib": 2071.6,
+  "peak_reserved_mib": 2104.0
+}

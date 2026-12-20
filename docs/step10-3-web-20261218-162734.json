@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-18T16:27:34.865299+08:00",
+  "model": "qwen3:4b",
+  "checks": [
+    "local Qwen3 available",
+    "normal chat zh",
+    "normal chat ja"
+  ],
+  "results": [],
+  "passed": false,
+  "browser_passed": false,
+  "initial_conversations": 14,
+  "normal": {
+    "zh": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+    "ja": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。"
+  },
+  "error": "Traceback (most recent call last):\n  File \"<string>\", line 69, in until\n    try:wait(lambda:js(expr),sec)\n        ~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 28, in wait\n    raise TimeoutError(str(fn))\nTimeoutError: <function browser.<locals>.until.<locals>.<lambda> at 0x000001ED62E46FB0>\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 207, in <module>\n    browser(ws)\n    ~~~~~~~^^^^\n  File \"<string>\", line 79, in browser\n    until(ready+\" && document.querySelectorAll('.conversation-item').length===\"+str(len(before)))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 70, in until\n    except TimeoutError:raise TimeoutError((expr,js(\"document.querySelector('.input-area')?.innerText\"),js(\"document.querySelector('.error-alert')?.innerText\")))\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: (\"document.querySelector('.record-button')?.disabled===false && document.querySelector('.new-chat-button')?.disabled===false && document.querySelectorAll('.conversation-item').length===14\", None, None)\n",
+  "services_stopped": true
+}

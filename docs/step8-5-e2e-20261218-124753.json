@@ -1,0 +1,82 @@
+{
+  "time": "2026-12-18T12:47:53.134229+08:00",
+  "checks": [
+    "AI model available",
+    "new conversation empty",
+    "recording blocks navigation and submission",
+    "recording converted, released and transcribed",
+    "no automatic message or model call",
+    "other conversation has no voice draft",
+    "restored voice draft",
+    "restored other unsent draft",
+    "only test conversation selected",
+    "round 1 edited message and control lock",
+    "round 1 incremental display",
+    "round 1 saved once and rendered",
+    "round 1 correct model context",
+    "restored 2 messages after refresh",
+    "round 2 edited message and control lock",
+    "round 2 incremental display",
+    "round 2 saved once and rendered",
+    "round 2 correct model context",
+    "restored 4 messages after refresh",
+    "recall product",
+    "recall hours",
+    "other conversations unchanged"
+  ],
+  "uploads": [
+    {
+      "format": "WAV",
+      "channels": 1,
+      "rate": 16000,
+      "seconds": 6.18
+    }
+  ],
+  "results": [
+    {
+      "question": "自提点的开放时间早上九點至下午五點。我买的是蓝牙耳机，下午四点去取还在开放时间内吗？出发前要确认什么？",
+      "controlsLocked": true,
+      "elapsed_ms": 9032,
+      "first_ms": 7758,
+      "updates": 85,
+      "error": null,
+      "answer": "您刚才提到自提点开放时间为早上九点至下午五点，购买的是蓝牙耳机。根据您描述，下午四点取货仍在开放时间内。出发前请确认：1. 自提点是否已开放（可查看自提点实时状态）；2. 蓝牙耳机是否已正确发货（可联系卖家确认）；3. 本人是否在自提点可取范围内。",
+      "ids": [
+        79,
+        80
+      ]
+    },
+    {
+      "question": "我刚才提到购买的是什么商品？再提醒我一下自提点的开放时间。",
+      "controlsLocked": true,
+      "elapsed_ms": 631,
+      "first_ms": 267,
+      "updates": 21,
+      "error": null,
+      "answer": "您刚才提到购买的是蓝牙耳机。自提点开放时间为早上九点至下午五点。",
+      "ids": [
+        81,
+        82
+      ]
+    }
+  ],
+  "passed": true,
+  "microphone": "Chrome simulated microphone using zh.mp3",
+  "initial_conversations": 11,
+  "conversation_id": 12,
+  "transcript": "開放時間早上九點至下午五點。",
+  "recognition_wait_ms": 74917,
+  "browser_passed": true,
+  "services_stopped": true,
+  "mysql": {
+    "after": {
+      "messages": 82,
+      "conversations": 12
+    },
+    "before": {
+      "messages": 78,
+      "conversations": 11
+    },
+    "matched_ids_roles_and_content": true
+  }
+}

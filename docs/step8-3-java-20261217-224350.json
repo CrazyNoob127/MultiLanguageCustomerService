@@ -1,0 +1,101 @@
+{
+  "time": "2026-12-17T22:43:50.393978+08:00",
+  "version": "1.5.0",
+  "java_tests_passed": 9,
+  "java_tests_skipped": 1,
+  "invalid": {
+    "missing_file": 400,
+    "empty": 400,
+    "invalid": 422,
+    "bad_language": 400,
+    "silence": 422,
+    "over_30s": 422,
+    "over_10MiB": 413,
+    "flac_as_wav": 422,
+    "service_down": 503
+  },
+  "results": [
+    {
+      "text": "開放時間早上九點至下午五點。",
+      "languageHint": "auto",
+      "audioSeconds": 5.616,
+      "transcribeMs": 1528.0,
+      "loadMs": 63415.1,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "zh.mp3",
+      "http_ms": 64986.3
+    },
+    {
+      "text": "The tribal chieftain called for the boy, and presented him with fifty pieces of gold.",
+      "languageHint": "auto",
+      "audioSeconds": 7.176,
+      "transcribeMs": 1059.0,
+      "loadMs": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "en.mp3",
+      "http_ms": 1076.1
+    },
+    {
+      "text": "うちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+      "languageHint": "auto",
+      "audioSeconds": 7.224,
+      "transcribeMs": 1368.1,
+      "loadMs": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "ja.mp3",
+      "http_ms": 1404.7
+    },
+    {
+      "text": "開放時間早上九點至下午五點。",
+      "languageHint": "zh",
+      "audioSeconds": 5.616,
+      "transcribeMs": 648.8,
+      "loadMs": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "zh.wav",
+      "http_ms": 699.7
+    },
+    {
+      "text": "The tribal chieftain called for the boy, and presented him with fifty pieces of gold.",
+      "languageHint": "en",
+      "audioSeconds": 7.176,
+      "transcribeMs": 1047.3,
+      "loadMs": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "en.wav",
+      "http_ms": 1126.1
+    },
+    {
+      "text": "うちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+      "languageHint": "ja",
+      "audioSeconds": 7.224,
+      "transcribeMs": 1388.8,
+      "loadMs": 0.0,
+      "model": "Fun-ASR-MLT-Nano-2512",
+      "device": "cuda",
+      "file": "ja.wav",
+      "http_ms": 1419.2
+    }
+  ],
+  "passed": true,
+  "cors": true,
+  "invalid_did_not_load_model": true,
+  "model_reused": true,
+  "conversations_unchanged": true,
+  "services_stopped": true,
+  "mysql_before_after": {
+    "after": {
+      "messages": 78,
+      "conversations": 11
+    },
+    "before": {
+      "messages": 78,
+      "conversations": 11
+    }
+  }
+}

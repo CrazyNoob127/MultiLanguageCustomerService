@@ -1,0 +1,106 @@
+{
+  "time": "2026-12-18T12:27:49.352765+08:00",
+  "checks": [
+    "permission denied",
+    "controls locked during recording",
+    "cancel stops microphone and preserves draft",
+    "empty.wav",
+    "big.mp3",
+    "corrupt.wav",
+    "silent.wav",
+    "zh file",
+    "en file",
+    "ja file",
+    "manual microphone",
+    "WAV mono 16 kHz and microphone released",
+    "automatic stop",
+    "30s limit",
+    "cancel upload",
+    "network failure preserves draft",
+    "no conversation changes"
+  ],
+  "uploads": [
+    {
+      "format": "MP3",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 5.622
+    },
+    {
+      "format": "MP3",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 7.18
+    },
+    {
+      "format": "MP3",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 7.23
+    },
+    {
+      "format": "WAV",
+      "channels": 1,
+      "rate": 16000,
+      "seconds": 6.18
+    },
+    {
+      "format": "WAV",
+      "channels": 1,
+      "rate": 16000,
+      "seconds": 30.0
+    },
+    {
+      "format": "MP3",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 7.23
+    }
+  ],
+  "results": [
+    {
+      "case": "zh file",
+      "elapsed_ms": 31873,
+      "draft": "保留草稿\n開放時間早上九點至下午五點。",
+      "error": null
+    },
+    {
+      "case": "en file",
+      "elapsed_ms": 1019,
+      "draft": "保留草稿\nThe tribal chieftain called for the boy, and presented him with fifty pieces of gold.",
+      "error": null
+    },
+    {
+      "case": "ja file",
+      "elapsed_ms": 1322,
+      "draft": "保留草稿\nうちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+      "error": null
+    },
+    {
+      "case": "manual microphone",
+      "elapsed_ms": 839,
+      "draft": "保留草稿\n菜放時間早上九點至下午五點。",
+      "error": null
+    },
+    {
+      "case": "automatic stop",
+      "elapsed_ms": 32823,
+      "draft": "保留草稿\n开饭时间：早上九点至下午五点。开饭时间：早上九点至下午五点。开饭时间：早上九点至下午五点。开饭时间：早上九点至下午五点。开饭时间：早上九点至下午五点。开饭时间：",
+      "error": null
+    }
+  ],
+  "passed": true,
+  "services_stopped": true,
+  "mysql_before_after": {
+    "before": {
+      "messages": 78,
+      "conversations": 11
+    },
+    "after": {
+      "messages": 78,
+      "conversations": 11
+    }
+  },
+  "scope": "使用项目 zh.mp3 作为 Chrome 模拟麦克风输入，30 秒时循环播放。通过标准为录音、转写、回填及交互正常，不代表逐字准确。手动和自动停止的样本中“开放”有误识别，未测试真实麦克风。",
+  "timing": "elapsed_ms 从选择文件、点击手动停止或开始自动计时起算，自动停止耗时包含 30 秒录音。"
+}

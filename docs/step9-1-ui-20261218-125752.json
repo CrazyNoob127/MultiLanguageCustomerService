@@ -1,0 +1,71 @@
+{
+  "time": "2026-12-18T12:57:52.255447+08:00",
+  "checks": [
+    "default Chinese",
+    "switch en labels and original history",
+    "switch en time format",
+    "draft and voice independent en",
+    "switch ja labels and original history",
+    "switch ja time format",
+    "draft and voice independent ja",
+    "switch zh labels and original history",
+    "switch zh time format",
+    "draft and voice independent zh",
+    "welcome ja",
+    "welcome zh",
+    "welcome en",
+    "restored English draft notice",
+    "restored Japanese draft notice",
+    "refresh ja labels and original history",
+    "refresh ja time format",
+    "refresh en labels and original history",
+    "refresh en time format",
+    "refresh zh labels and original history",
+    "refresh zh time format",
+    "unknown saved language falls back",
+    "record in English",
+    "record in Japanese",
+    "cancel keeps language",
+    "English upload status",
+    "Chinese while uploading",
+    "actual Japanese ASR under Chinese UI",
+    "review status and unmodified transcript",
+    "waiting English",
+    "waiting Japanese",
+    "streaming content and controls preserved",
+    "stopped restores transcript",
+    "no saved conversation changes"
+  ],
+  "uploads": [
+    {
+      "format": "MP3",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 7.23
+    }
+  ],
+  "results": [
+    {
+      "transcript": "うちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+      "elapsed_ms": 26273,
+      "error": null
+    }
+  ],
+  "passed": true,
+  "initial_conversations": 12,
+  "speech": "Local FunASR, ja.mp3",
+  "microphone": "Chrome simulated capture, cancelled",
+  "stream": "Simulated SSE in Chrome, abort before completion",
+  "speech_language": "ja",
+  "services_stopped": true,
+  "mysql": {
+    "before": {
+      "messages": 82,
+      "conversations": 12
+    },
+    "after": {
+      "messages": 82,
+      "conversations": 12
+    }
+  }
+}

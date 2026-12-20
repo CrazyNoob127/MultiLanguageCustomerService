@@ -1,0 +1,7376 @@
+{
+  "time": "2026-12-18T13:58:28.344038+08:00",
+  "purpose": "人工编写的功能回归用例，不计入自采样本或模型准确率评估。",
+  "endpoint": "POST /ai/knowledge/search",
+  "units": {
+    "run": 28,
+    "passed": true,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "group": "business",
+      "input": {
+        "message": "我的订单到哪里了？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 4.031,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "我的订单到哪里了？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.626,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "我的订单到哪里了？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.42,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Where's my order?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.415,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Where's my order?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.246,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Where's my order?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.325,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "荷物はいつ届きますか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.325,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "荷物はいつ届きますか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.37,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "荷物はいつ届きますか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.223,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Where can I track my order?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.182,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Where can I track my order?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.403,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Where can I track my order?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.711,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "在哪里查看物流进度？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.426,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "在哪里查看物流进度？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.106,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "在哪里查看物流进度？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.489,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "配送状況はどこで確認できますか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.297,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "配送状況はどこで確認できますか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.173,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "配送状況はどこで確認できますか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.146,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "我的訂單到哪了？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.485,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "我的訂單到哪了？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.152,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "我的訂單到哪了？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.146,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "Where's my order?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.213,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "荷物はいつ届きますか？",
+        "reply_language": null
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.188,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "耳机坏了想申请退款。",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "照片",
+            "退款"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "text": "保留商品损坏部位的照片，在订单详情中申请售后或退款。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.191,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "耳机坏了想申请退款。",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "photos",
+            "refund"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "text": "Keep photos of the damaged parts. Request after-sales support or a refund from the order details. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.82,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "耳机坏了想申请退款。",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "写真",
+            "返金"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "text": "商品の破損箇所の写真を残し、注文詳細からアフターサービスまたは返金を申請してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.446,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "My parcel arrived damaged.",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "照片",
+            "退款"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "text": "保留商品损坏部位的照片，在订单详情中申请售后或退款。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.161,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "My parcel arrived damaged.",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "photos",
+            "refund"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "text": "Keep photos of the damaged parts. Request after-sales support or a refund from the order details. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.136,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "My parcel arrived damaged.",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "写真",
+            "返金"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "text": "商品の破損箇所の写真を残し、注文詳細からアフターサービスまたは返金を申請してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.119,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "箱を開けたら商品が壊れていました。",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "照片",
+            "退款"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "text": "保留商品损坏部位的照片，在订单详情中申请售后或退款。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.171,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "箱を開けたら商品が壊れていました。",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "photos",
+            "refund"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "text": "Keep photos of the damaged parts. Request after-sales support or a refund from the order details. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.185,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "箱を開けたら商品が壊れていました。",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "写真",
+            "返金"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "text": "商品の破損箇所の写真を残し、注文詳細からアフターサービスまたは返金を申請してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.103,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "收到损坏的商品怎么申请退款？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "照片",
+            "退款"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "text": "保留商品损坏部位的照片，在订单详情中申请售后或退款。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.159,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "收到损坏的商品怎么申请退款？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "photos",
+            "refund"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "text": "Keep photos of the damaged parts. Request after-sales support or a refund from the order details. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.477,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "收到损坏的商品怎么申请退款？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "写真",
+            "返金"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "text": "商品の破損箇所の写真を残し、注文詳細からアフターサービスまたは返金を申請してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.167,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "How do I request a refund for a damaged item?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "照片",
+            "退款"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "text": "保留商品损坏部位的照片，在订单详情中申请售后或退款。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.082,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "How do I request a refund for a damaged item?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "photos",
+            "refund"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "text": "Keep photos of the damaged parts. Request after-sales support or a refund from the order details. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.103,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "How do I request a refund for a damaged item?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "写真",
+            "返金"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "text": "商品の破損箇所の写真を残し、注文詳細からアフターサービスまたは返金を申請してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.211,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "届いた商品が破損しています。返金を申請するにはどうすればいいですか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "照片",
+            "退款"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "text": "保留商品损坏部位的照片，在订单详情中申请售后或退款。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.442,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "届いた商品が破損しています。返金を申請するにはどうすればいいですか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "photos",
+            "refund"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "text": "Keep photos of the damaged parts. Request after-sales support or a refund from the order details. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.214,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "届いた商品が破損しています。返金を申請するにはどうすればいいですか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "写真",
+            "返金"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "text": "商品の破損箇所の写真を残し、注文詳細からアフターサービスまたは返金を申請してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.255,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "My parcel arrived damaged."
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "照片",
+            "退款"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "text": "保留商品损坏部位的照片，在订单详情中申请售后或退款。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.139,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "箱を開けたら商品が壊れていました。",
+        "reply_language": null
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "照片",
+            "退款"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "text": "保留商品损坏部位的照片，在订单详情中申请售后或退款。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.188,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "我想申请退款",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "原因",
+            "提交"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "text": "打开对应订单详情，选择退款申请，按页面提示说明原因并提交。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.156,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "我想申请退款",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "reason",
+            "submit"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "text": "Open the order details, select the refund option, enter the reason and submit the request. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.121,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "我想申请退款",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "理由",
+            "送信"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "text": "注文詳細で返金申請を選び、画面の案内に従って理由を記入し、申請を送信してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.068,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Can I get my money back?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "原因",
+            "提交"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "text": "打开对应订单详情，选择退款申请，按页面提示说明原因并提交。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.184,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Can I get my money back?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "reason",
+            "submit"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "text": "Open the order details, select the refund option, enter the reason and submit the request. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.063,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Can I get my money back?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "理由",
+            "送信"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "text": "注文詳細で返金申請を選び、画面の案内に従って理由を記入し、申請を送信してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.399,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "払い戻しをお願いします。",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "原因",
+            "提交"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "text": "打开对应订单详情，选择退款申请，按页面提示说明原因并提交。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.076,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "払い戻しをお願いします。",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "reason",
+            "submit"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "text": "Open the order details, select the refund option, enter the reason and submit the request. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.449,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "払い戻しをお願いします。",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "理由",
+            "送信"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "text": "注文詳細で返金申請を選び、画面の案内に従って理由を記入し、申請を送信してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.14,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "快递没到，怎么申请退款？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "原因",
+            "提交"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "text": "打开对应订单详情，选择退款申请，按页面提示说明原因并提交。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.127,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "快递没到，怎么申请退款？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "reason",
+            "submit"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "text": "Open the order details, select the refund option, enter the reason and submit the request. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.208,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "快递没到，怎么申请退款？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "理由",
+            "送信"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "text": "注文詳細で返金申請を選び、画面の案内に従って理由を記入し、申請を送信してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.077,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "My package hasn't arrived. How can I request a refund?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "原因",
+            "提交"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "text": "打开对应订单详情，选择退款申请，按页面提示说明原因并提交。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.064,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "My package hasn't arrived. How can I request a refund?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "reason",
+            "submit"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "text": "Open the order details, select the refund option, enter the reason and submit the request. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.055,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "My package hasn't arrived. How can I request a refund?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "理由",
+            "送信"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "text": "注文詳細で返金申請を選び、画面の案内に従って理由を記入し、申請を送信してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.105,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "荷物がまだ届きません。返金申請できますか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "原因",
+            "提交"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "text": "打开对应订单详情，选择退款申请，按页面提示说明原因并提交。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.503,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "荷物がまだ届きません。返金申請できますか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "reason",
+            "submit"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "en",
+          "text": "Open the order details, select the refund option, enter the reason and submit the request. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.118,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "荷物がまだ届きません。返金申請できますか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "理由",
+            "送信"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "ja",
+          "text": "注文詳細で返金申請を選び、画面の案内に従って理由を記入し、申請を送信してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.061,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "Can I get my money back?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "原因",
+            "提交"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "text": "打开对应订单详情，选择退款申请，按页面提示说明原因并提交。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.068,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "払い戻しをお願いします。",
+        "reply_language": null
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "原因",
+            "提交"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_request",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.request",
+          "language": "zh",
+          "text": "打开对应订单详情，选择退款申请，按页面提示说明原因并提交。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.292,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "退款還沒到帳。",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.921,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "退款還沒到帳。",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.215,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "退款還沒到帳。",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.123,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "I haven't received my refund yet.",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.126,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "I haven't received my refund yet.",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.509,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "I haven't received my refund yet.",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.646,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返金はいつになりますか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.133,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返金はいつになりますか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.094,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返金はいつになりますか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.11,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "退货后退款多久到账？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.459,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "退货后退款多久到账？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.266,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "退货后退款多久到账？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.102,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "When will my refund arrive after a return?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.067,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "When will my refund arrive after a return?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.0,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "When will my refund arrive after a return?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.292,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返品後、返金されるまで何日かかりますか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.422,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返品後、返金されるまで何日かかりますか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.11,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返品後、返金されるまで何日かかりますか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.183,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "ＲＥＦＵＮＤ　ＳＴＡＴＵＳ",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.057,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "ＲＥＦＵＮＤ　ＳＴＡＴＵＳ",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.276,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "ＲＥＦＵＮＤ　ＳＴＡＴＵＳ",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.258,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "I haven't received my refund yet."
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.137,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "返金はいつになりますか？",
+        "reply_language": null
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.19,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "退货前需要确认什么？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.151,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "退货前需要确认什么？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "address",
+            "shipping"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "text": "Whether you need to send the item back depends on the review outcome. Check the return instructions, address and shipping requirements in the order before sending it.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.29,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "退货前需要确认什么？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "返送先",
+            "発送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "text": "商品の返送が必要かどうかは審査結果によります。発送前に注文詳細の返品手順、返送先、発送条件をご確認ください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.17,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "What should I check before returning an item?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.181,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "What should I check before returning an item?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "address",
+            "shipping"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "text": "Whether you need to send the item back depends on the review outcome. Check the return instructions, address and shipping requirements in the order before sending it.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.174,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "What should I check before returning an item?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "返送先",
+            "発送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "text": "商品の返送が必要かどうかは審査結果によります。発送前に注文詳細の返品手順、返送先、発送条件をご確認ください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.162,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返品する前に何を確認すればいいですか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.957,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返品する前に何を確認すればいいですか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "address",
+            "shipping"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "text": "Whether you need to send the item back depends on the review outcome. Check the return instructions, address and shipping requirements in the order before sending it.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.245,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返品する前に何を確認すればいいですか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "返送先",
+            "発送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "text": "商品の返送が必要かどうかは審査結果によります。発送前に注文詳細の返品手順、返送先、発送条件をご確認ください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.104,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "坏了的商品要寄回吗？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.065,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "坏了的商品要寄回吗？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "address",
+            "shipping"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "text": "Whether you need to send the item back depends on the review outcome. Check the return instructions, address and shipping requirements in the order before sending it.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.318,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "坏了的商品要寄回吗？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "返送先",
+            "発送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "text": "商品の返送が必要かどうかは審査結果によります。発送前に注文詳細の返品手順、返送先、発送条件をご確認ください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.298,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Do I need to send it back for a refund?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.078,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Do I need to send it back for a refund?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "address",
+            "shipping"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "text": "Whether you need to send the item back depends on the review outcome. Check the return instructions, address and shipping requirements in the order before sending it.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.306,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "Do I need to send it back for a refund?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "返送先",
+            "発送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "text": "商品の返送が必要かどうかは審査結果によります。発送前に注文詳細の返品手順、返送先、発送条件をご確認ください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.152,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返品の前に何が必要ですか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.271,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返品の前に何が必要ですか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "address",
+            "shipping"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "text": "Whether you need to send the item back depends on the review outcome. Check the return instructions, address and shipping requirements in the order before sending it.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.148,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "返品の前に何が必要ですか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "返送先",
+            "発送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "text": "商品の返送が必要かどうかは審査結果によります。発送前に注文詳細の返品手順、返送先、発送条件をご確認ください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.103,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "不良品を返送する前に何を確認しますか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.229,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "不良品を返送する前に何を確認しますか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "address",
+            "shipping"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "text": "Whether you need to send the item back depends on the review outcome. Check the return instructions, address and shipping requirements in the order before sending it.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.08,
+      "passed": true
+    },
+    {
+      "group": "business",
+      "input": {
+        "message": "不良品を返送する前に何を確認しますか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "返送先",
+            "発送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "text": "商品の返送が必要かどうかは審査結果によります。発送前に注文詳細の返品手順、返送先、発送条件をご確認ください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.309,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "What should I check before returning an item?"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.206,
+      "passed": true
+    },
+    {
+      "group": "default",
+      "input": {
+        "message": "返品する前に何を確認すればいいですか？",
+        "reply_language": null
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.158,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "之前提到的是什么商品？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.462,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "之前提到的是什么商品？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.143,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "之前提到的是什么商品？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.151,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "What item did I say was broken?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.713,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "What item did I say was broken?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.226,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "What item did I say was broken?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.087,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "先ほど何を買ったと言いましたか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.271,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "先ほど何を買ったと言いましたか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.284,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "先ほど何を買ったと言いましたか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.161,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "前に何を注文しましたか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.156,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "前に何を注文しましたか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.151,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "前に何を注文しましたか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.406,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "さっき言った商品はどれですか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.487,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "さっき言った商品はどれですか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.152,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "さっき言った商品はどれですか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.069,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "我刚才买了哪款耳机？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.107,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "我刚才买了哪款耳机？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.292,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "我刚才买了哪款耳机？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "history_recall",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.226,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "在哪领优惠券？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.113,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "在哪领优惠券？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.109,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "在哪领优惠券？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.099,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "I need a soundtrack",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.315,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "I need a soundtrack",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.105,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "I need a soundtrack",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.234,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "購入する前に何を確認すべきですか？",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.189,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "購入する前に何を確認すべきですか？",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.117,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "購入する前に何を確認すべきですか？",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.18,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "営業時間を教えてください。",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.12,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "営業時間を教えてください。",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.183,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "営業時間を教えてください。",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.132,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "How do I change my address?",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.066,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "How do I change my address?",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.091,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "How do I change my address?",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.117,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "🎧",
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.146,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "🎧",
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.108,
+      "passed": true
+    },
+    {
+      "group": "no_article",
+      "input": {
+        "message": "🎧",
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.085,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "How long will it take?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.149,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "How long will it take?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.309,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "How long will it take?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.305,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "どのくらいかかりますか？",
+        "history": [
+          {
+            "role": "user",
+            "content": "I applied for a refund."
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.235,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "どのくらいかかりますか？",
+        "history": [
+          {
+            "role": "user",
+            "content": "I applied for a refund."
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.179,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "どのくらいかかりますか？",
+        "history": [
+          {
+            "role": "user",
+            "content": "I applied for a refund."
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.512,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "返金を申請したいです。"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.516,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "返金を申請したいです。"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "payment",
+            "review"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "en",
+          "text": "Check the refund status in your order details and look for a notification from your payment provider. Timing depends on the review and payment processing. No specific date is guaranteed.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.286,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "返金を申請したいです。"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "入金",
+            "審査"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "ja",
+          "text": "注文詳細の返金状況と決済サービスからの入金通知をご確認ください。返金時期は審査や決済処理の進み具合によるため、具体的な日付は確約できません。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.26,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "Where is my order?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.123,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "Where is my order?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.239,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "Where is my order?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.145,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "破損しました",
+        "history": [
+          {
+            "role": "user",
+            "content": "I need a refund"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "照片",
+            "退款"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "zh",
+          "text": "保留商品损坏部位的照片，在订单详情中申请售后或退款。若找不到申请入口，可联系平台客服。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.316,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "破損しました",
+        "history": [
+          {
+            "role": "user",
+            "content": "I need a refund"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "photos",
+            "refund"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "en",
+          "text": "Keep photos of the damaged parts. Request after-sales support or a refund from the order details. If the option is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.224,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "破損しました",
+        "history": [
+          {
+            "role": "user",
+            "content": "I need a refund"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "写真",
+            "返金"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "damaged_item",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.damage",
+          "language": "ja",
+          "text": "商品の破損箇所の写真を残し、注文詳細からアフターサービスまたは返金を申請してください。申請項目がない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.066,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "然后呢？",
+        "history": [
+          {
+            "role": "user",
+            "content": "配送状況を教えて"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.294,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "然后呢？",
+        "history": [
+          {
+            "role": "user",
+            "content": "配送状況を教えて"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.16,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "然后呢？",
+        "history": [
+          {
+            "role": "user",
+            "content": "配送状況を教えて"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.157,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退货"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "退货地址",
+            "寄送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "zh",
+          "text": "是否需要寄回商品取决于售后审核结果。寄出前请先核对订单中的退货指引、退货地址和寄送要求。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.136,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退货"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "address",
+            "shipping"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "en",
+          "text": "Whether you need to send the item back depends on the review outcome. Check the return instructions, address and shipping requirements in the order before sending it.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.065,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退货"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "return_item",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "返送先",
+            "発送"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "return_item",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "service.return",
+          "language": "ja",
+          "text": "商品の返送が必要かどうかは審査結果によります。発送前に注文詳細の返品手順、返送先、発送条件をご確認ください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.326,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "营业时间是什么？",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.118,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "营业时间是什么？",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.064,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "营业时间是什么？",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.044,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "然后呢？",
+        "history": [
+          {
+            "role": "user",
+            "content": "你好"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.058,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "然后呢？",
+        "history": [
+          {
+            "role": "user",
+            "content": "你好"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.175,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "然后呢？",
+        "history": [
+          {
+            "role": "user",
+            "content": "你好"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.339,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我之前说了什么？"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.237,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我之前说了什么？"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.098,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我之前说了什么？"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.126,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "查物流"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.53,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "查物流"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.283,
+      "passed": true
+    },
+    {
+      "group": "context",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "查物流"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.23,
+      "passed": true
+    },
+    {
+      "group": "language",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          },
+          {
+            "role": "user",
+            "content": "荷物はどこ？"
+          },
+          {
+            "role": "assistant",
+            "content": "Please request a refund."
+          }
+        ],
+        "reply_language": "zh"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.114,
+      "passed": true
+    },
+    {
+      "group": "language",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          },
+          {
+            "role": "user",
+            "content": "荷物はどこ？"
+          },
+          {
+            "role": "assistant",
+            "content": "Please request a refund."
+          }
+        ],
+        "reply_language": "en"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "source": "project_demo",
+          "terms": [
+            "tracking",
+            "order"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "en",
+          "text": "Open your order list, select the order and check tracking in the order details. If tracking is missing, contact platform support.",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.084,
+      "passed": true
+    },
+    {
+      "group": "language",
+      "input": {
+        "message": "What next?",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          },
+          {
+            "role": "user",
+            "content": "荷物はどこ？"
+          },
+          {
+            "role": "assistant",
+            "content": "Please request a refund."
+          }
+        ],
+        "reply_language": "ja"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "source": "project_demo",
+          "terms": [
+            "配送状況",
+            "注文詳細"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "ja",
+          "text": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.297,
+      "passed": true
+    },
+    {
+      "group": "incomplete",
+      "input": {
+        "message": "那要多久？",
+        "history": []
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.388,
+      "passed": true
+    },
+    {
+      "group": "incomplete",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.135,
+      "passed": true
+    },
+    {
+      "group": "incomplete",
+      "input": {
+        "message": "那要多久？",
+        "history": [
+          {
+            "role": "user",
+            "content": "我想退款"
+          },
+          {
+            "role": "assistant",
+            "content": "OK"
+          },
+          {
+            "role": "user",
+            "content": "查询物流"
+          }
+        ]
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.105,
+      "passed": true
+    },
+    {
+      "group": "limits",
+      "input": "4000 history chars",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "到账",
+            "审核"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "refund_status",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "refund.status",
+          "language": "zh",
+          "text": "在订单详情中查看退款进度，并留意支付渠道的到账通知。实际到账时间取决于平台审核和支付渠道的处理进度，无法保证具体日期。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.129,
+      "passed": true
+    },
+    {
+      "group": "limits",
+      "input": "4001 history chars",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "actual": {
+        "classification": {
+          "intent": "unknown",
+          "source": "fallback",
+          "method": "rules_v1"
+        },
+        "article": null
+      },
+      "elapsed_ms": 1.376,
+      "passed": true
+    },
+    {
+      "group": "limits",
+      "input": "10000 message chars",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "current",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 3.03,
+      "passed": true
+    },
+    {
+      "group": "limits",
+      "input": "6 history pairs",
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "source": "project_demo",
+          "terms": [
+            "物流",
+            "订单详情"
+          ]
+        }
+      },
+      "actual": {
+        "classification": {
+          "intent": "tracking",
+          "source": "history",
+          "method": "rules_v1"
+        },
+        "article": {
+          "id": "shipping.tracking",
+          "language": "zh",
+          "text": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+          "source": "project_demo"
+        }
+      },
+      "elapsed_ms": 1.311,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "missing",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.055,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "empty",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 0.93,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "blank",
+      "expected_status": 400,
+      "actual_status": 400,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.134,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "too long",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.309,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "7 history pairs",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 0.98,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "illegal role",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 0.982,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "unknown language",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 1.146,
+      "passed": true
+    },
+    {
+      "group": "invalid",
+      "input": "incorrect type",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected": null,
+      "actual": null,
+      "elapsed_ms": 0.903,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "upstream_post_calls": 0,
+  "stopped": true,
+  "distinct_articles": 15,
+  "counts": {
+    "business": 99,
+    "default": 10,
+    "no_article": 36,
+    "context": 33,
+    "language": 3,
+    "incomplete": 3,
+    "limits": 4,
+    "invalid": 8
+  },
+  "total": 196,
+  "passed_count": 196
+}

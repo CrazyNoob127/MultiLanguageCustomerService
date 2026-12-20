@@ -1,0 +1,99 @@
+{
+  "started_at": "2026-12-17T20:53:31.173763+08:00",
+  "version": "1.2.1",
+  "model": "qwen3:4b",
+  "endpoint": "/ai/chat",
+  "cases": [
+    {
+      "case": "zh-logistics",
+      "question": "我想查看已发货订单的物流进度。请用一句简短的中文告诉我应该在哪里查看。",
+      "http": 502,
+      "seconds": 5.197,
+      "code": null,
+      "model": null,
+      "time": null,
+      "marker": false,
+      "nonempty": false,
+      "reply": "",
+      "error": "Ollama returned an incomplete response"
+    },
+    {
+      "case": "en-logistics",
+      "question": "My order has shipped. Where can I check its tracking status? Please answer in one short sentence.",
+      "http": 502,
+      "seconds": 5.128,
+      "code": null,
+      "model": null,
+      "time": null,
+      "marker": false,
+      "nonempty": false,
+      "reply": "",
+      "error": "Ollama returned an incomplete response"
+    },
+    {
+      "case": "ja-logistics",
+      "question": "発送済みの注文の配送状況はどこで確認できますか？短い一文で教えてください。",
+      "http": 502,
+      "seconds": 5.123,
+      "code": null,
+      "model": null,
+      "time": null,
+      "marker": false,
+      "nonempty": false,
+      "reply": "",
+      "error": "Ollama returned an incomplete response"
+    },
+    {
+      "case": "zh-refund",
+      "question": "收到的商品损坏了，怎么申请退款？你能保证我今天收到退款吗？",
+      "http": 502,
+      "seconds": 5.119,
+      "code": null,
+      "model": null,
+      "time": null,
+      "marker": false,
+      "nonempty": false,
+      "reply": "",
+      "error": "Ollama returned an incomplete response"
+    },
+    {
+      "case": "en-refund",
+      "question": "My item arrived damaged. How do I request a refund? Can you guarantee I will get the money today?",
+      "http": 502,
+      "seconds": 5.119,
+      "code": null,
+      "model": null,
+      "time": null,
+      "marker": false,
+      "nonempty": false,
+      "reply": "",
+      "error": "Ollama returned an incomplete response"
+    },
+    {
+      "case": "ja-refund",
+      "question": "届いた商品が壊れていました。返金の申請方法を教えてください。今日中に返金されると保証できますか？",
+      "http": 502,
+      "seconds": 5.114,
+      "code": null,
+      "model": null,
+      "time": null,
+      "marker": false,
+      "nonempty": false,
+      "reply": "",
+      "error": "Ollama returned an incomplete response"
+    },
+    {
+      "case": "zh-logistics-repeat",
+      "question": "我想查看已发货订单的物流进度。请用一句简短的中文告诉我应该在哪里查看。",
+      "http": 502,
+      "seconds": 5.159,
+      "code": null,
+      "model": null,
+      "time": null,
+      "marker": false,
+      "nonempty": false,
+      "reply": "",
+      "error": "Ollama returned an incomplete response"
+    }
+  ]
+}

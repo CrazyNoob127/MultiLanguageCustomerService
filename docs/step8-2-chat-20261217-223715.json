@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-17T22:37:15.363786+08:00",
+  "version": "1.5.0",
+  "unit_tests_passed": 14,
+  "invalid": {},
+  "results": [],
+  "passed": true,
+  "chat": "您收到损坏的蓝牙耳机，建议保留损坏照片，在订单详情中申请售后或退款。如果找不到申请入口，请联系平台客服。",
+  "stream": {
+    "deltas": 8,
+    "message": "您刚才提到损坏的蓝牙耳机。",
+    "model": "qwen3:4b"
+  },
+  "no_history": "您刚才没有提到具体购买的商品信息。",
+  "server_stopped": true
+}

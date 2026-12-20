@@ -1,0 +1,128 @@
+{
+  "time": "2026-12-18T16:28:58.149009+08:00",
+  "model": "qwen3:4b",
+  "checks": [
+    "local Qwen3 available",
+    "normal chat zh",
+    "normal chat ja",
+    "Chinese audio transcript under English UI",
+    "empty new conversation",
+    "1 stored once and rendered",
+    "1 streaming display",
+    "1 actual Ollama prompt",
+    "1 actual history and question",
+    "1 language",
+    "1 relevance",
+    "2 stored once and rendered",
+    "2 streaming display",
+    "2 actual Ollama prompt",
+    "2 actual history and question",
+    "2 language",
+    "2 relevance",
+    "3 stored once and rendered",
+    "3 streaming display",
+    "3 actual Ollama prompt",
+    "3 actual history and question",
+    "3 language",
+    "3 relevance",
+    "audio in test conversation",
+    "4 stored once and rendered",
+    "4 streaming display",
+    "4 actual Ollama prompt",
+    "4 actual history and question",
+    "4 language",
+    "4 relevance",
+    "restored after refresh",
+    "older conversations unchanged"
+  ],
+  "results": [
+    {
+      "question": "我收到的蓝牙耳机坏了。收到损坏的商品怎么申请退款？",
+      "answer": "To apply for a refund for damaged goods, please keep photos of the damaged parts and request after-sales support or a refund through the order details. If the option is missing, contact platform support.",
+      "language": "en",
+      "injected": [
+        [
+          "service.damage",
+          "en"
+        ]
+      ],
+      "ids": [
+        99,
+        100
+      ],
+      "updates": 34,
+      "first_ms": 557,
+      "elapsed_ms": 1262,
+      "error": null
+    },
+    {
+      "question": "What product did I just say was damaged? What evidence should I keep?",
+      "answer": "ユーザーが伝えた商品名は「Bluetoothヘッドフォン」です。損傷の証拠として、損傷部分の写真を保存してください。",
+      "language": "ja",
+      "injected": [],
+      "ids": [
+        101,
+        102
+      ],
+      "updates": 28,
+      "first_ms": 318,
+      "elapsed_ms": 934,
+      "error": null
+    },
+    {
+      "question": "配送状況はどこで確認できますか？",
+      "answer": "在订单详情页面查看物流进度。若页面无物流信息，请联系平台客服核实。",
+      "language": "zh",
+      "injected": [
+        [
+          "shipping.tracking",
+          "zh"
+        ]
+      ],
+      "ids": [
+        103,
+        104
+      ],
+      "updates": 17,
+      "first_ms": 307,
+      "elapsed_ms": 1041,
+      "error": null
+    },
+    {
+      "question": "自提点開放時間早上九點至下午五點。我下午四点到，是否还在这个时间范围内？",
+      "answer": "Yes, 4 PM is within the 9 AM to 5 PM window.",
+      "language": "en",
+      "injected": [],
+      "ids": [
+        105,
+        106
+      ],
+      "updates": 12,
+      "first_ms": 285,
+      "elapsed_ms": 841,
+      "error": null
+    }
+  ],
+  "passed": true,
+  "browser_passed": true,
+  "initial_conversations": 14,
+  "normal": {
+    "zh": "在订单列表中选择对应订单，打开订单详情，查看物流进度。若页面没有物流信息，可联系平台客服核实。",
+    "ja": "注文履歴から該当する注文を選び、注文詳細で配送状況をご確認ください。配送情報が表示されない場合は、サポートにお問い合わせください。"
+  },
+  "transcript": "開放時間早上九點至下午五點。",
+  "asr_ms": 69764,
+  "conversation_id": 15,
+  "services_stopped": true,
+  "mysql": {
+    "matched_ids_roles_and_content": true,
+    "before": {
+      "conversations": 14,
+      "messages": 98
+    },
+    "after": {
+      "conversations": 15,
+      "messages": 106
+    }
+  }
+}

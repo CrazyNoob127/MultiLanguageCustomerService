@@ -1,0 +1,311 @@
+{
+  "time": "2026-12-18T13:10:36.378934+08:00",
+  "checks": [
+    "default Chinese",
+    "switch en labels and original history",
+    "switch en time format",
+    "draft and voice independent en",
+    "switch ja labels and original history",
+    "switch ja time format",
+    "draft and voice independent ja",
+    "switch zh labels and original history",
+    "switch zh time format",
+    "draft and voice independent zh",
+    "welcome ja",
+    "welcome zh",
+    "welcome en",
+    "restored English draft notice",
+    "restored Japanese draft notice",
+    "refresh ja labels and original history",
+    "refresh ja time format",
+    "refresh en labels and original history",
+    "refresh en time format",
+    "refresh zh labels and original history",
+    "refresh zh time format",
+    "unknown saved language falls back",
+    "record in English",
+    "record in Japanese",
+    "cancel keeps language",
+    "English upload status",
+    "Chinese while uploading",
+    "actual Japanese ASR under Chinese UI",
+    "review status and unmodified transcript",
+    "waiting English",
+    "waiting Japanese",
+    "streaming content and controls preserved",
+    "stopped restores transcript",
+    "no saved conversation changes",
+    "permissionDenied (zh/en/ja)",
+    "fileSize (zh/en/ja)",
+    "invalidAudio (zh/en/ja)",
+    "silent (zh/en/ja)",
+    "duration (zh/en/ja)",
+    "sampleRate (zh/en/ja)",
+    "noRecording (zh/en/ja)",
+    "micUnavailable (zh/en/ja)",
+    "recordFailed (zh/en/ja)",
+    "interrupted (zh/en/ja)",
+    "decodeFailed (zh/en/ja)",
+    "microphone released after errors",
+    "offline (zh/en/ja)",
+    "invalidMessage (zh/en/ja)",
+    "missingChat (zh/en/ja)",
+    "unavailable (zh/en/ja)",
+    "requestTimeout (zh/en/ja)",
+    "sendFailed (zh/en/ja)",
+    "incomplete (zh/en/ja)",
+    "voiceTimeout (zh/en/ja)",
+    "voiceFailed (zh/en/ja)",
+    "noSpeech (zh/en/ja)",
+    "invalidLanguage (zh/en/ja)",
+    "tooLong (zh/en/ja)",
+    "loadFailed (zh/en/ja)",
+    "createFailed (zh/en/ja)",
+    "initializeFailed (zh/en/ja)",
+    "recovered after initialization failure",
+    "26 localized error types",
+    "database history unchanged"
+  ],
+  "uploads": [
+    {
+      "format": "MP3",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 7.23
+    }
+  ],
+  "results": [
+    {
+      "transcript": "うちの中学は弁当制で、持って行けない場合は、五十円の学校販売のパンを買う。",
+      "elapsed_ms": 25455,
+      "error": null
+    }
+  ],
+  "passed": true,
+  "initial_conversations": 12,
+  "speech": "Local FunASR, ja.mp3",
+  "microphone": "Chrome simulated capture, cancelled",
+  "stream": "Simulated SSE in Chrome, abort before completion",
+  "speech_language": "ja",
+  "error_cases": {
+    "permissionDenied": {
+      "source": "Chrome permission denied",
+      "rendered": [
+        "未获得麦克风权限，请在浏览器中允许录音或上传音频。",
+        "Microphone access denied. Allow recording in your browser or upload audio.",
+        "マイクへのアクセスが拒否されました。ブラウザで録音を許可するか、音声ファイルを選択してください。"
+      ]
+    },
+    "fileSize": {
+      "source": "local file validation",
+      "rendered": [
+        "请选择不超过 10 MiB 的非空音频。",
+        "Choose a non-empty audio file up to 10 MiB.",
+        "空ではない10 MiB以下の音声ファイルを選択してください。"
+      ]
+    },
+    "invalidAudio": {
+      "source": "real Java and FastAPI",
+      "rendered": [
+        "音频损坏或格式无法识别，请上传 WAV 或 MP3 文件。",
+        "Invalid audio. Upload a valid WAV or MP3 file.",
+        "音声ファイルを読み取れません。有効な WAV または MP3 を選択してください。"
+      ]
+    },
+    "silent": {
+      "source": "real Java and FastAPI",
+      "rendered": [
+        "音频为静音或包含无效采样值，请重新录音。",
+        "The audio is silent or contains invalid samples. Record again.",
+        "無音または無効な音声です。録音し直してください。"
+      ]
+    },
+    "duration": {
+      "source": "real Java and FastAPI",
+      "rendered": [
+        "录音不能超过 30 秒。",
+        "Recordings must be 30 seconds or shorter.",
+        "録音は30秒以内にしてください。"
+      ]
+    },
+    "sampleRate": {
+      "source": "real Java and FastAPI",
+      "rendered": [
+        "请使用常见采样率的单声道或双声道音频，推荐 16 kHz。",
+        "Use mono or stereo audio at a common sample rate such as 16 kHz.",
+        "16 kHz などの一般的なサンプリング周波数のモノラルまたはステレオ音声を使用してください。"
+      ]
+    },
+    "noRecording": {
+      "source": "simulated",
+      "rendered": [
+        "当前页面无法录音，请使用 localhost 或 HTTPS 访问，或上传音频。",
+        "Recording is unavailable here. Use localhost or HTTPS, or upload audio.",
+        "このページでは録音できません。localhost または HTTPS で開くか、音声ファイルを選択してください。"
+      ]
+    },
+    "micUnavailable": {
+      "source": "simulated",
+      "rendered": [
+        "无法使用麦克风，请检查设备或上传音频。",
+        "Microphone unavailable. Check the device or upload audio.",
+        "マイクが使えません。機器を確認するか、音声ファイルを選択してください。"
+      ]
+    },
+    "recordFailed": {
+      "source": "simulated",
+      "rendered": [
+        "录音失败，请检查麦克风后重试。",
+        "Recording failed. Check the microphone and try again.",
+        "録音に失敗しました。マイクを確認して再度お試しください。"
+      ]
+    },
+    "interrupted": {
+      "source": "simulated",
+      "rendered": [
+        "录音已中断，请重新录音。",
+        "Recording interrupted. Please record again.",
+        "録音が中断されました。録音し直してください。"
+      ]
+    },
+    "decodeFailed": {
+      "source": "simulated",
+      "rendered": [
+        "无法读取录音，请重新录音或上传 WAV、MP3 文件。",
+        "Could not read the recording. Record again or upload a WAV or MP3 file.",
+        "録音を読み込めません。録音し直すか、WAV または MP3 を選択してください。"
+      ]
+    },
+    "offline": {
+      "source": "Chrome blocked request",
+      "rendered": [
+        "连接中断，请检查本地服务后重试。",
+        "Connection lost. Check the local service and try again.",
+        "接続が切れました。ローカルサービスを確認して再度お試しください。"
+      ]
+    },
+    "invalidMessage": {
+      "source": "simulated",
+      "rendered": [
+        "请检查消息是否为空或超过 5000 字。",
+        "Enter a message of up to 5,000 characters.",
+        "メッセージを1～5,000文字で入力してください。"
+      ]
+    },
+    "missingChat": {
+      "source": "simulated",
+      "rendered": [
+        "会话不存在，请刷新后选择其他会话。",
+        "Chat not found. Refresh and choose another chat.",
+        "チャットが見つかりません。再読み込みして別のチャットを選択してください。"
+      ]
+    },
+    "unavailable": {
+      "source": "simulated",
+      "rendered": [
+        "AI 服务暂时不可用，请稍后重试。",
+        "AI service unavailable. Please try again later.",
+        "現在AIサービスを利用できません。しばらくしてからお試しください。"
+      ]
+    },
+    "requestTimeout": {
+      "source": "simulated",
+      "rendered": [
+        "请求超时，请刷新会话确认结果后再重试。",
+        "The request timed out. Refresh the chat before retrying.",
+        "タイムアウトしました。再試行する前にチャットを再読み込みしてください。"
+      ]
+    },
+    "sendFailed": {
+      "source": "simulated",
+      "rendered": [
+        "消息发送失败，请重试。",
+        "Could not send your message. Please try again.",
+        "メッセージを送信できません。もう一度お試しください。"
+      ]
+    },
+    "incomplete": {
+      "source": "simulated",
+      "rendered": [
+        "回复中断或内容不一致，请刷新会话确认后重试。",
+        "The reply was interrupted or inconsistent. Refresh the chat before retrying.",
+        "回答が途切れたか内容が一致しません。チャットを再読み込みしてから再試行してください。"
+      ]
+    },
+    "voiceTimeout": {
+      "source": "simulated",
+      "rendered": [
+        "识别超时，请稍后重试。",
+        "Transcription timed out. Please try again later.",
+        "文字起こしがタイムアウトしました。しばらくしてからお試しください。"
+      ]
+    },
+    "voiceFailed": {
+      "source": "simulated",
+      "rendered": [
+        "语音识别失败，请检查本地服务或重新录音。",
+        "Transcription failed. Check the local service or record again.",
+        "文字起こしに失敗しました。ローカルサービスを確認するか、録音し直してください。"
+      ]
+    },
+    "noSpeech": {
+      "source": "simulated",
+      "rendered": [
+        "没有识别到文字，请重新录音。",
+        "No speech detected. Please record again.",
+        "音声を認識できませんでした。録音し直してください。"
+      ]
+    },
+    "invalidLanguage": {
+      "source": "simulated",
+      "rendered": [
+        "请选择自动识别、中文、英语或日语。",
+        "Choose auto-detect, Chinese, English or Japanese.",
+        "自動判別、中国語、英語、日本語のいずれかを選択してください。"
+      ]
+    },
+    "tooLong": {
+      "source": "simulated",
+      "rendered": [
+        "加入识别文字后将超过 5000 字，已保留原草稿。请缩短草稿后重试。",
+        "Adding the transcript would exceed 5,000 characters. Shorten the original draft and try again.",
+        "文字起こしを追加すると5,000文字を超えます。元の下書きを短くして再度お試しください。"
+      ]
+    },
+    "loadFailed": {
+      "source": "simulated",
+      "rendered": [
+        "加载聊天记录失败，请重试。",
+        "Could not load messages. Please try again.",
+        "履歴を読み込めません。もう一度お試しください。"
+      ]
+    },
+    "createFailed": {
+      "source": "simulated",
+      "rendered": [
+        "创建会话失败，请重试。",
+        "Could not start a chat. Please try again.",
+        "チャットを開始できません。もう一度お試しください。"
+      ]
+    },
+    "initializeFailed": {
+      "source": "simulated",
+      "rendered": [
+        "系统初始化失败，请刷新页面。",
+        "Could not start the app. Refresh the page.",
+        "起動できませんでした。ページを再読み込みしてください。"
+      ]
+    }
+  },
+  "services_stopped": true,
+  "mysql": {
+    "before": {
+      "messages": 82,
+      "conversations": 12
+    },
+    "after": {
+      "messages": 82,
+      "conversations": 12
+    }
+  }
+}

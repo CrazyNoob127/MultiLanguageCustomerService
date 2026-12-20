@@ -1,0 +1,69 @@
+{
+  "time": "2026-12-17T22:24:06.028924+08:00",
+  "initial_count": 10,
+  "version": "1.4.0",
+  "turns": [
+    {
+      "action": "stop",
+      "question_ms": 62,
+      "question": "我收到了损坏的蓝牙耳机。请详细说明如何申请退款、要留什么证据、能否保证今天到账。",
+      "locked": true,
+      "stopped": true,
+      "finished_ms": 6177,
+      "synced_ms": 6195,
+      "updates": 3,
+      "first_text_ms": 6146,
+      "notice": "已停止生成，问题已恢复到输入框。",
+      "error": null
+    },
+    {
+      "action": "resend",
+      "question_ms": 3,
+      "question": "我收到了损坏的蓝牙耳机。请详细说明如何申请退款、要留什么证据、能否保证今天到账。",
+      "locked": true,
+      "finished_ms": 1008,
+      "synced_ms": 1025,
+      "updates": 54,
+      "first_text_ms": 201,
+      "notice": null,
+      "error": null,
+      "answer": "您提到收到了损坏的蓝牙耳机。根据平台规则，申请退款需保留损坏商品的照片证据，并在订单详情页面提交售后申请。退款时间以平台审核和支付渠道通知为准，不能保证当天到账。建议先核实平台退货指引再操作。",
+      "history_pairs": 0
+    },
+    {
+      "action": "followup",
+      "question_ms": 4,
+      "question": "我刚才提到的商品是什么？",
+      "locked": true,
+      "finished_ms": 400,
+      "synced_ms": 412,
+      "updates": 10,
+      "first_text_ms": 210,
+      "notice": null,
+      "error": null,
+      "answer": "您刚才提到的商品是损坏的蓝牙耳机。",
+      "history_pairs": 1
+    },
+    {
+      "action": "fail",
+      "synced_ms": 85,
+      "updates": 0,
+      "first_text_ms": null,
+      "notice": null,
+      "error": "连接中断，请检查后端服务后重试。"
+    }
+  ],
+  "conversation_id": 11,
+  "stop_restored_and_no_saved_messages": true,
+  "recall": true,
+  "refresh_matches": true,
+  "failed_draft_restored": true,
+  "browser_passed": true,
+  "ids": [
+    75,
+    76,
+    77,
+    78
+  ],
+  "mysql_ids_roles_content_match": true
+}
