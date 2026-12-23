@@ -3,7 +3,7 @@
 import unittest
 
 from app.intent import Intent
-from app.knowledge import ARTICLES
+from app.knowledge import ARTICLES, LANGUAGES
 from app.main import ChatRequest, chat_payload
 
 
@@ -20,7 +20,8 @@ class ChatKnowledgeTests(unittest.TestCase):
                 matches = [
                     text
                     for article in ARTICLES.values()
-                    for text in (article.zh, article.en, article.ja)
+                    for code in LANGUAGES
+                    for text in (getattr(article, code),)
                     for _ in range(prompt.count(text))
                 ]
                 self.assertEqual(matches, [expected] if expected else [])
@@ -39,6 +40,12 @@ class ChatKnowledgeTests(unittest.TestCase):
         for question, intent in cases:
             for language in ("zh", "en", "ja"):
                 self.assert_guidance(ChatRequest(message=question, reply_language=language), intent, language)
+
+    def test_every_language_uses_its_own_guidance(self):
+        question = "배송 현황은 어디에서 확인할 수 있나요?"
+        for language in LANGUAGES:
+            self.assert_guidance(ChatRequest(message=question, reply_language=language),
+                                 Intent.TRACKING, language)
 
     def test_follow_up_and_new_topic(self):
         history = [

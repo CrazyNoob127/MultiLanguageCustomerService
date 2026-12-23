@@ -1,4 +1,4 @@
-"""人工编写的三语检索回归用例，不作为自采语料。"""
+"""人工编写的多语检索回归用例，不作为自采语料。"""
 
 import unittest
 
@@ -26,6 +26,21 @@ class KnowledgeTests(unittest.TestCase):
                     self.assertEqual(result.article.source, "project_demo")
                     self.assertEqual(result.article.language, code)
                     self.assertIn(term, result.article.text)
+
+    def test_added_languages_return_their_own_article(self):
+        cases = [
+            ("배송 현황은 어디에서 확인할 수 있나요?", "ko", "배송 현황"),
+            ("¿Dónde puedo ver el estado del envío?", "es", "seguimiento"),
+            ("Où puis-je suivre ma commande ?", "fr", "suivi"),
+            ("Wo kann ich den Lieferstatus sehen?", "de", "Sendungsverfolgung"),
+            ("Где посмотреть статус доставки?", "ru", "статус доставки"),
+        ]
+        for message, code, term in cases:
+            with self.subTest(code=code):
+                result = search_knowledge(ChatRequest(message=message, reply_language=code))
+                self.assertEqual(result.article.id, "shipping.tracking")
+                self.assertEqual(result.article.language, code)
+                self.assertIn(term, result.article.text)
 
     def test_history_follow_up_then_topic_change(self):
         history = [

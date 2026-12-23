@@ -62,8 +62,9 @@ public class AiService {
         if (file.getSize() > 10L * 1024 * 1024) {
             throw new ResponseStatusException(HttpStatus.valueOf(413), "音频文件不能超过 10 MiB");
         }
-        if (language == null || !List.of("auto", "zh", "en", "ja").contains(language)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "请使用自动识别、中文、英语或日语");
+        if (language == null || !List.of("auto", "zh", "en", "ja", "ko", "es", "fr", "de", "ru")
+                .contains(language)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "请使用受支持的识别语种");
         }
         try {
             var parts = new LinkedMultiValueMap<String, Object>();

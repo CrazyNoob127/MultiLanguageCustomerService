@@ -47,6 +47,17 @@ public class ChatService {
                 .toList();
     }
 
+    // 消息表按 conversation_id 关联，先删消息再删会话，避免留下孤立记录。
+    @Transactional
+    public void deleteConversation(Long conversationId) {
+        if (!conversationRepository.existsById(conversationId)) {
+            throw new IllegalArgumentException("会话不存在");
+        }
+
+        messageRepository.deleteByConversationId(conversationId);
+        conversationRepository.deleteById(conversationId);
+    }
+
     public List<MessageResponse> getMessages(Long conversationId) {
         if (!conversationRepository.existsById(conversationId)) {
             throw new IllegalArgumentException("会话不存在");

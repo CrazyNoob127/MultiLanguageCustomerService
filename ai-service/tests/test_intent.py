@@ -45,6 +45,65 @@ class IntentTests(unittest.TestCase):
         self.assertEqual(classify_intent("耳机坏了，退款多久能到账？").intent, Intent.REFUND_STATUS)
         self.assertEqual(classify_intent("I need a soundtrack").intent, Intent.UNKNOWN)
 
+    def test_added_languages(self):
+        examples = {
+            Intent.TRACKING: (
+                "배송 현황은 어디에서 확인할 수 있나요?",
+                "¿Dónde puedo ver el estado del envío?",
+                "Où puis-je suivre ma commande ?",
+                "Wo kann ich den Lieferstatus sehen?",
+                "Где посмотреть статус доставки?",
+            ),
+            Intent.DAMAGE: (
+                "상품이 파손되어 도착했어요. 환불하고 싶어요.",
+                "El artículo llegó dañado. Quiero un reembolso.",
+                "Mon article est arrivé endommagé.",
+                "Der Artikel ist beschädigt angekommen.",
+                "Товар пришёл повреждённым.",
+            ),
+            Intent.REFUND_REQUEST: (
+                "환불은 어떻게 신청하나요?",
+                "¿Cómo puedo solicitar un reembolso?",
+                "Comment demander un remboursement ?",
+                "Wie beantrage ich eine Erstattung?",
+                "Как оформить возврат средств?",
+            ),
+            Intent.REFUND_STATUS: (
+                "환불은 아직 안 들어왔어요.",
+                "Aún no he recibido mi reembolso.",
+                "Je n'ai toujours pas reçu mon remboursement.",
+                "Ich habe meine Erstattung noch nicht erhalten.",
+                "Я ещё не получил возврат средств.",
+            ),
+            Intent.RETURN: (
+                "반품 전에 무엇을 확인해야 하나요?",
+                "¿Qué debo comprobar antes de devolver un artículo?",
+                "Que vérifier avant de renvoyer un article ?",
+                "Was muss ich vor der Rücksendung prüfen?",
+                "Что проверить перед возвратом товара?",
+            ),
+            Intent.RECALL: (
+                "제가 아까 뭐라고 말했나요?",
+                "¿Qué compré antes?",
+                "Qu'est-ce que j'ai acheté tout à l'heure ?",
+                "Was habe ich vorhin gesagt?",
+                "Что я говорил раньше?",
+            ),
+            Intent.UNKNOWN: (
+                "영업시간을 알려주세요.",
+                "¿Tienen cupones de descuento?",
+                "Avez-vous des bons de réduction ?",
+                "Gibt es einen Rabattcode?",
+                "Есть ли у вас промокод?",
+            ),
+        }
+        for expected, questions in examples.items():
+            for message in questions:
+                with self.subTest(message=message):
+                    result = classify_intent(message)
+                    self.assertEqual(result.intent, expected)
+                    self.assertEqual(result.source, "fallback" if expected == Intent.UNKNOWN else "current")
+
     def test_japanese_before_action_is_not_recall(self):
         for question in ("返品の前に何が必要ですか？", "不良品を返送する前に何を確認しますか？"):
             self.assertEqual(classify_intent(question).intent, Intent.RETURN)

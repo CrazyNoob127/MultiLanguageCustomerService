@@ -1,10 +1,12 @@
 <script setup>
 import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { ElMessageBox } from 'element-plus'
 import VoiceInput from './components/VoiceInput.vue'
-import { ui, uiLanguage, locale } from './uiLanguage'
+import { ui, uiLanguage, locale, languages } from './uiLanguage'
 import { ServiceError } from './api/errors'
 import {
   createConversation,
+  deleteConversation,
   getConversations,
   getMessages,
   streamMessage
@@ -23,6 +25,7 @@ const errorMessage = ref('')
 const statusNote = ref('')
 const generating = ref(false)
 const voiceBusy = ref(false)
+const deletingId = ref(null)
 const composer = ref(null)
 const examplesPanel = ref(null)
 let activeRequest = null
@@ -117,6 +120,49 @@ async function selectConversation(conversation) {
     showError(error, 'loadFailed')
   } finally {
     loading.value = false
+  }
+}
+
+async function removeConversation(conversation) {
+  // 生成中删除会留下无法再确认的流式回复，只能在空闲时操作。
+  if (loading.value || sending.value || voiceBusy.value || deletingId.value !== null) return
+
+  try {
+    await ElMessageBox.confirm(ui.value.deleteConfirm, ui.value.deleteConfirmTitle, {
+      confirmButtonText: ui.value.deleteChat,
+      cancelButtonText: ui.value.cancel,
+      type: 'warning',
+      confirmButtonClass: 'el-button--danger'
+    })
+  } catch {
+    // 用户取消确认时保持原状。
+    return
+  }
+
+  deletingId.value = conversation.id
+  errorMessage.value = ''
+  statusNote.value = ''
+
+  try {
+    await deleteConversation(conversation.id)
+    drafts.delete(conversation.id)
+    conversations.value = conversations.value.filter(item => item.id !== conversation.id)
+
+    if (currentConversationId.value === conversation.id) {
+      currentConversationId.value = null
+      messages.value = []
+      inputText.value = ''
+      if (conversations.value.length > 0) {
+        await selectConversation(conversations.value[0])
+      } else {
+        await startNewConversation()
+      }
+    }
+    statusNote.value = 'deleted'
+  } catch (error) {
+    showError(error, 'deleteFailed')
+  } finally {
+    deletingId.value = null
   }
 }
 
@@ -276,19 +322,36 @@ onMounted(async () => {
           v-for="item in conversations"
           :key="item.id"
           class="conversation-item"
-          :aria-disabled="loading || sending || voiceBusy"
           :class="{
-            active: currentConversationId === item.id
+            active: currentConversationId === item.id,
+            removing: deletingId === item.id
           }"
-          @click="selectConversation(item)"
         >
-          <div class="conversation-name">
-            {{ item.title === '新建会话' ? ui.newChat : item.title }}
-          </div>
+          <button
+            type="button"
+            class="conversation-main"
+            :aria-disabled="loading || sending || voiceBusy"
+            @click="selectConversation(item)"
+          >
+            <span class="conversation-name">
+              {{ item.title === '新建会话' ? ui.newChat : item.title }}
+            </span>
 
-          <div class="conversation-time">
-            {{ formatTime(item.updatedAt) }}
-          </div>
+            <span class="conversation-time">
+              {{ formatTime(item.updatedAt) }}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="conversation-delete"
+            :disabled="loading || sending || voiceBusy || deletingId !== null"
+            :aria-label="ui.deleteChat"
+            :title="ui.deleteChat"
+            @click.stop="removeConversation(item)"
+          >
+            <el-icon><Delete /></el-icon>
+          </button>
         </div>
 
         <el-empty
@@ -318,9 +381,14 @@ onMounted(async () => {
           <label class="display-language">
             {{ ui.interfaceLanguage }}
             <select v-model="uiLanguage" :aria-label="ui.interfaceLanguage">
-              <option value="zh" lang="zh-CN">简体中文</option>
-              <option value="en" lang="en">English</option>
-              <option value="ja" lang="ja">日本語</option>
+              <option
+                v-for="option in languages"
+                :key="option.code"
+                :value="option.code"
+                :lang="option.locale"
+              >
+                {{ option.label }}
+              </option>
             </select>
           </label>
         </div>
@@ -521,11 +589,13 @@ body {
 }
 
 .conversation-item {
-  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px 10px 12px;
   margin-bottom: 7px;
   border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, opacity 0.2s;
 }
 
 .conversation-item:hover {
@@ -536,6 +606,25 @@ body {
   background: #edf3ff;
 }
 
+.conversation-item.removing {
+  opacity: 0.55;
+}
+
+.conversation-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .conversation-name {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -544,9 +633,48 @@ body {
 }
 
 .conversation-time {
-  margin-top: 6px;
   font-size: 11px;
   color: #9aa3b2;
+}
+
+.conversation-delete {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #9aa3b2;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s, background 0.2s;
+}
+
+.conversation-item:hover .conversation-delete,
+.conversation-item:focus-within .conversation-delete,
+.conversation-delete:focus-visible {
+  opacity: 1;
+}
+
+.conversation-delete:hover:not(:disabled) {
+  background: #fdecec;
+  color: #c0392b;
+}
+
+.conversation-delete:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+/* 触屏设备没有悬停状态，删除按钮保持可见。 */
+@media (hover: none) {
+  .conversation-delete {
+    opacity: 0.7;
+  }
 }
 
 .sidebar-footer {
@@ -556,7 +684,7 @@ body {
   color: #7b8798;
 }
 
-.conversation-item[aria-disabled="true"] {
+.conversation-main[aria-disabled="true"] {
   cursor: wait;
   opacity: 0.65;
 }

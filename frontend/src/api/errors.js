@@ -12,7 +12,7 @@ const audioReasons = new Map([
   ['录音不能超过 30 秒', 'duration'],
   ['请使用常见采样率的单声道或双声道音频，推荐 16 kHz', 'sampleRate'],
   ['未识别出有效文字', 'noSpeech'],
-  ['请使用自动识别、中文、英语或日语', 'invalidLanguage'],
+  ['请使用受支持的识别语种', 'invalidLanguage'],
   ['请选择非空音频文件', 'fileSize'],
   ['音频为空', 'fileSize']
 ])

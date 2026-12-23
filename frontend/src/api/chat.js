@@ -21,6 +21,10 @@ export function getMessages(conversationId) {
   return request.get(`/chat/conversations/${conversationId}/messages`)
 }
 
+export function deleteConversation(conversationId) {
+  return request.delete(`/chat/conversations/${conversationId}`)
+}
+
 export async function transcribeAudio(file, language, signal) {
   const form = new FormData()
   form.append('file', file)

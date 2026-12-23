@@ -3,12 +3,11 @@
 import logging
 from threading import Lock
 from time import perf_counter
-from typing import Literal
 
 from fastapi import APIRouter, Form, HTTPException, UploadFile
 from pydantic import BaseModel
 
-from .asr import AudioError, LocalASR, MODEL, read_audio
+from .asr import AudioError, LocalASR, SpeechLanguage, read_audio
 
 
 router = APIRouter(prefix="/ai/asr", tags=["语音识别"])
@@ -31,7 +30,7 @@ class Transcription(BaseModel):
 @router.post("/transcribe", response_model=Transcription)
 def transcribe(
     file: UploadFile,
-    language: Literal["auto", "zh", "en", "ja"] = Form("auto"),
+    language: SpeechLanguage = Form("auto"),
 ):
     """上传不超过 10 MiB、30 秒的 WAV 或 MP3。language 是提示语种。"""
     global _recognizer
@@ -42,7 +41,7 @@ def transcribe(
 
     try:
         samples, rate = read_audio(file.file, upload=True)
-        # FunASR 会更新推理参数，初始化和转写均在同一把锁内执行。
+        # 两种本地识别后端都在同一把锁内复用权重，避免显存重复占用。
         with _lock:
             load_ms = 0.0
             if _recognizer is None:
@@ -51,7 +50,8 @@ def transcribe(
                 load_ms = round((perf_counter() - start) * 1000, 1)
             result = _recognizer.transcribe_samples(samples, rate, language)
             return Transcription(
-                **result, load_ms=load_ms, model=MODEL.name, device=_recognizer.device,
+                **result, load_ms=load_ms, model=_recognizer.model_name,
+                device=_recognizer.device,
             )
     except AudioError as exc:
         raise HTTPException(422, str(exc)) from exc

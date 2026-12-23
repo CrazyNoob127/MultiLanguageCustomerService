@@ -3,6 +3,9 @@
 param(
     [switch]$NoBrowser,
     [string]$PythonHome = 'D:\Anaconda\envs\SDXX',
+    [ValidateSet('whisper', 'funasr')]
+    [string]$AsrBackend = 'whisper',
+    [string]$WhisperModelPath = 'C:\Users\ZLY\.cache\huggingface\hub\models--openai--whisper-large-v3-turbo',
     [ValidatePattern('^[a-zA-Z0-9_-]+$')]
     [string]$MySqlService = 'MySQL80'
 )
@@ -129,7 +132,7 @@ try {
         Start-LocalProcess 'ollama' $exe 'serve' $root
     } 45
 
-    Start-ProjectComponent '[3/5] FastAPI / FunASR' 8000 {
+    Start-ProjectComponent "[3/5] FastAPI / $AsrBackend" 8000 {
         $health = Get-LocalText 'http://127.0.0.1:8000/ai/health' | ConvertFrom-Json
         $health.status -eq 'UP' -and $health.service -eq 'Python AI Service'
     } {
@@ -138,6 +141,8 @@ try {
         $env:PYTHONPATH = $null
         $env:NO_PROXY = 'localhost,127.0.0.1,::1'
         $env:OLLAMA_BASE_URL = 'http://127.0.0.1:11434'
+        $env:ASR_BACKEND = $AsrBackend
+        $env:WHISPER_MODEL_PATH = $WhisperModelPath
         if (!$env:OLLAMA_MODEL) { $env:OLLAMA_MODEL = 'qwen3:4b' }
         $oldPath = $env:Path
         try {
@@ -183,7 +188,7 @@ try {
     } 60
 
     Write-Host "工作台已就绪  $webUrl" -ForegroundColor Green
-    Write-Host 'FunASR 在首次录音或上传后加载。关闭此窗口不会停止后台服务。'
+    Write-Host "$AsrBackend 在首次录音或上传后加载。关闭此窗口不会停止后台服务。"
     if (!$NoBrowser) {
         try { Start-Process -FilePath $webUrl }
         catch { throw "系统无法自动打开浏览器，请手动访问 $webUrl" }

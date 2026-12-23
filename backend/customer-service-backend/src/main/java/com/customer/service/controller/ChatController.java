@@ -4,6 +4,7 @@ import com.customer.service.dto.*;
 import com.customer.service.service.ChatService;
 import jakarta.validation.Valid;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.MediaType;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
@@ -42,6 +43,12 @@ public class ChatController {
     @GetMapping("/conversations/{id}/messages")
     public List<MessageResponse> getMessages(@PathVariable Long id) {
         return chatService.getMessages(id);
+    }
+
+    @DeleteMapping("/conversations/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteConversation(@PathVariable Long id) {
+        chatService.deleteConversation(id);
     }
 
     @PostMapping("/conversations/{id}/messages")

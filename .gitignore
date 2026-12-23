@@ -50,3 +50,7 @@ offical_code/
 data/
 document/
 models/
+
+# ========== 课程报告与打包文件（体积大，不纳入源码仓库） ==========
+*.docx
+*.rar

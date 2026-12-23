@@ -3,11 +3,12 @@ import { ref, onBeforeUnmount } from 'vue'
 import { transcribeAudio } from '../api/chat'
 import { voiceErrorKey } from '../api/errors'
 import { recordingLimit, recordingToWav } from '../api/recording'
-import { ui } from '../uiLanguage'
+import { ui, languages } from '../uiLanguage'
 
 const props = defineProps({ disabled: Boolean })
 const emit = defineEmits(['busy', 'result', 'error'])
 const picker = ref(null)
+// 本地识别模型对中、英、日使用语种提示，其余语种交由模型自动判别。
 const language = ref('auto')
 const stage = ref('idle')
 const elapsed = ref(0)
@@ -123,9 +124,14 @@ async function record() {
     <template v-if="stage === 'idle'">
       <select v-model="language" :disabled="disabled" :aria-label="ui.speechLanguage" :title="ui.speechLanguage">
         <option value="auto">{{ ui.auto }}</option>
-        <option value="zh">中文</option>
-        <option value="en">English</option>
-        <option value="ja">日本語</option>
+        <option
+          v-for="option in languages"
+          :key="option.code"
+          :value="option.code"
+          :lang="option.locale"
+        >
+          {{ option.label }}
+        </option>
       </select>
       <el-button class="record-button" :disabled="disabled" type="primary" plain @click="record">
         <el-icon><Microphone /></el-icon>{{ ui.record }}

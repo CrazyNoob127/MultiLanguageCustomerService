@@ -10,4 +10,6 @@ public interface ChatMessageRepository
     List<ChatMessage> findByConversationIdOrderByCreatedAtAscIdAsc(Long conversationId);
 
     List<ChatMessage> findTop12ByConversationIdOrderByCreatedAtDescIdDesc(Long conversationId);
+
+    void deleteByConversationId(Long conversationId);
 }

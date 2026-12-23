@@ -2,6 +2,7 @@ import unittest
 
 from pydantic import ValidationError
 
+from app.knowledge import LANGUAGES
 from app.main import ChatRequest, JAPANESE_GUIDANCE, REPLY_GUIDANCE, chat_payload
 
 
@@ -11,7 +12,7 @@ class ReplyLanguageTests(unittest.TestCase):
             {"role": "user", "content": "我买的是耳机。"},
             {"role": "assistant", "content": "What happened to the headphones?"},
         ]
-        for language in ("zh", "en", "ja"):
+        for language in LANGUAGES:
             for stream in (False, True):
                 with self.subTest(language=language, stream=stream):
                     question = "Where is my order?" if language == "ja" else "配送状況を確認できますか？"
