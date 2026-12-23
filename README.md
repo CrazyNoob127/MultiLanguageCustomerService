@@ -127,7 +127,17 @@ Final_exam\
         └── collection\                      ← 自采语音登记说明与模板
 ```
 
-### 3.3 为什么必须这样摆（重要）
+### 3.3 从 GitHub 获取代码
+
+仓库地址：<https://github.com/CrazyNoob127/MultiLanguageCustomerService>
+
+```powershell
+git clone https://github.com/CrazyNoob127/MultiLanguageCustomerService.git
+```
+
+克隆下来的是本项目主体（不含 `offical_code` 语音资源、模型权重、课程报告和 `.rar` 打包文件）。所以克隆后仍要按 3.2 的结构，把 `offical_code` 放到**克隆目录的上一级**；如果没有这份资源，FunASR 后端不可用，但使用默认 Whisper 后端可以正常运行。
+
+### 3.4 为什么必须这样摆（重要）
 
 [ai-service/app/asr.py](ai-service/app/asr.py) 第一行资源定位是这样的：
 
@@ -141,7 +151,7 @@ RESOURCES = Path(__file__).resolve().parents[4] / "offical_code"
 - 如果你把项目单独拷到 `D:\我的项目\`（上面没有 `offical_code`），语音识别一定报"找不到文件"；
 - 遇到这种情况，把 `asr.py` 里的这一行改成你的实际路径，例如 `RESOURCES = Path(r"D:\speech\offical_code")`。
 
-### 3.4 放好后自检（复制到 PowerShell 执行，三条都应是 True）
+### 3.5 放好后自检（复制到 PowerShell 执行，三条都应是 True）
 
 ```powershell
 $proj = 'E:\DOCUMENT\shcool_class\SDXX_theory_class\Final_exam\Projects\MultiLanguageCustomerService'
@@ -445,7 +455,7 @@ npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 浏览器访问 **<http://127.0.0.1:5173/>**。
 
 - 请**严格用 `127.0.0.1:5173` 或 `localhost:5173`**：Java 只允许这两个来源的跨域请求，换端口（如 5174）会报跨域错误。
-- 没有 Node.js 时，也可以在**已激活 `SDXX` 环境**的任意终端里用静态页面启动（需要 `frontend\dist` 存在）：
+- 没有 Node.js 时，也可以先用有 Node 的机器执行 `npm.cmd run build` 得到 `frontend\dist`，再在**已激活 `SDXX` 环境**的终端里用静态页面启动（仓库不收录 `dist`，因为它是构建产物）：
   ```powershell
   Set-Location -LiteralPath "$proj\frontend"
   python -m http.server 5173 --bind 127.0.0.1 --directory dist
@@ -711,7 +721,7 @@ MultiLanguageCustomerService\
 │   ├── src\api\chat.js                 # 后端地址 http://127.0.0.1:8080/api
 │   ├── src\uiLanguage.js               # 八种界面语言登记表
 │   ├── src\locales\                    # 八语词条（zh/en/ja/ko/es/fr/de/ru.js）
-│   └── dist\                           # 已构建静态页面（可当无 Node 时的备用前端）
+│   └── dist\                           # 执行 npm run build 后生成（构建产物，仓库不收录）
 ├── scripts\Start-Services.ps1          # 一键启动脚本
 ├── scripts\Stop-Services.ps1           # 一键退出脚本
 ├── 启动客服.cmd / 退出客服.cmd          # 双击入口，转调上面的 ps1
