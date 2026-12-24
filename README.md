@@ -136,7 +136,7 @@ Final_exam\
 git clone https://github.com/CrazyNoob127/MultiLanguageCustomerService.git
 ```
 
-克隆下来的是本项目主体（不含 `offical_code` 语音资源、模型权重、课程报告和 `.rar` 打包文件）。所以克隆后仍要按 3.2 的结构，把 `offical_code` 放到**克隆目录的上一级**；如果没有这份资源，FunASR 后端不可用，但使用默认 Whisper 后端可以正常运行。
+克隆下来的是本项目主体（不含 `offical_code` 语音资源、模型权重、课程报告和 `.rar` 打包文件）。所以克隆后仍要按 3.2 的结构，把 `offical_code` 放到**克隆目录的上一级**；如果没有这份资源，FunASR 后端不可用，系统会自动降级到 Whisper（前提是 4.3 的权重已下好），中文链路照样能跑。
 
 ### 3.4 为什么必须这样摆（重要）
 
@@ -219,7 +219,7 @@ python -m pip install -e .\offical_code\FunASR-main\FunASR-main
 
 - `requirements.txt` 只含 Web 服务和音频读写依赖，**`transformers` 需要单独装**（Whisper 识别靠它），代码里没有自动安装。
 - FunASR 的 `setup.py` 在**内层**目录（解压后常见 `offical_code\FunASR-main\FunASR-main\setup.py`）。如果你那里的目录只有一层，就去掉末尾重复的一层。
-- 这一步只是为"切换 FunASR 后端"准备；**只使用默认 Whisper 时，这一步失败也不影响运行**（`asr.py` 会自动把 FunASR 源码目录加进 `sys.path`）。
+- 当前**默认后端就是 FunASR**（`configs\lid_asr.json` 里 `asr.backend=funasr`），所以这一步建议装通。装不上也不会直接崩：运行时会自动降级到 Whisper，并把原因写进响应的 `fallbackReason`（`asr.py` 还会把 FunASR 源码目录塞进 `sys.path` 兜底）。
 
 验证：
 
@@ -229,7 +229,7 @@ python -c "import torch, transformers; print(torch.__version__, torch.cuda.is_av
 
 期望：打印两个版本号，`True`/`False` 表示有没有识别到 CUDA。
 
-### 4.3 下载 Whisper 语音模型（约 1.5 GB）
+### 4.3 下载 Whisper 语音模型（约 1.5 GB，兜底用）
 
 ```powershell
 python -m pip install -U huggingface_hub
@@ -246,6 +246,21 @@ hf download openai/whisper-large-v3-turbo
 - 代码既能识别"缓存根目录"，也能识别里面的 `snapshots\<版本号>` 子目录，两种都行。
 
 模型完整性：目录里必须有 `config.json`、`generation_config.json`、`preprocessor_config.json`、`tokenizer.json`、`model.safetensors`。
+
+> Whisper 的路径要按自己的用户名改：配置文件里的默认值是作者机器上的缓存目录。启动时传 `-WhisperModelPath`（脚本会写成环境变量 `WHISPER_MODEL_PATH`），或直接改 `ai-service\configs\lid_asr.json` 的 `asr.whisper.model_path`。
+
+#### 4.3.1 语种识别（LID）权重：仓库里没有，缺了也能跑
+
+LID 用的是本项目自训的 wav2vec2 15 语种模型，配置项 `lid.checkpoint`，默认找 `models\w2v_base_lid15_v2\ckpt_best.pt`；另外还需要 fairseq 的 wav2vec 预训练权重 `lid.wav2vec_checkpoint`（默认 `fairseq_lid\checkpoints\wav2vec_small.pt`）。这两类文件都在 `.gitignore` 里，**没有随仓库分发**：
+
+| 你的情况 | 结果 |
+| --- | --- |
+| 没有 LID 权重 | 加载失败会被捕获并记进 `fallbackReason`，**整段音频按兜底语种 `cmn`（中文）转写**，识别 → 回填 → 回复 → 入库全程正常 |
+| 有自己训练好的权重 | 放到 `models\w2v_base_lid15_v2\` 下，或用 `$env:LID_CHECKPOINT='...\ckpt_last.pt'` 指过去；交付建议用 `ckpt_last.pt`，理由见 [fairseq_lid/README.md](fairseq_lid/README.md) |
+| 想显式跳过 LID | 启动前 `$env:LID_ENABLED='false'`，日志打印「LID 已禁用（lid.enabled=false）」 |
+| 想完全不用 LID/FunASR | `-AsrBackend whisper`，按你选的 `language` 直接调 Whisper |
+
+也就是说：**这台电脑上就算一个模型权重都没有，系统仍能跑通中文链路**，只是没有 15 语种自动判别。
 
 ### 4.4 拉取回复模型（约 2.5 GB）
 
@@ -374,7 +389,7 @@ $env:SPRING_JPA_HIBERNATE_DDL_AUTO = 'update'
 | `-PythonHome` | `D:\Anaconda\envs\SDXX` | 你的 conda 环境根目录（里面有 `python.exe`） |
 | `-WhisperModelPath` | `C:\Users\ZLY\.cache\huggingface\hub\models--openai--whisper-large-v3-turbo` | Whisper 权重目录 |
 | `-MySqlService` | `MySQL80` | Windows 里 MySQL 的服务名 |
-| `-AsrBackend` | `whisper` | 语音后端：`whisper` 或 `funasr` |
+| `-AsrBackend` | `funasr` | 语音后端：`funasr`（默认，走 LID + 路由）或 `whisper` |
 
 **平时用双击**（这种方式不能带参数）。**要带参数就在 PowerShell 里调用 .cmd**，参数会原样传给脚本：
 
@@ -392,7 +407,7 @@ Set-Location -LiteralPath $proj
 | 命令 | 作用 |
 | --- | --- |
 | `.\启动客服.cmd -NoBrowser` | 启动但不自动开浏览器 |
-| `.\启动客服.cmd -AsrBackend funasr` | 改用 FunASR 后端（需 4.2 的 `pip install -e` 与 `offical_code\FunAudioLLM` 模型） |
+| `.\启动客服.cmd -AsrBackend whisper` | 切回纯 Whisper 后端（不用 LID、不用 FunASR，排错时最省事） |
 | `$env:OLLAMA_MODEL='qwen3:8b'; .\启动客服.cmd` | 换回复模型：先设环境变量，再调用启动器 |
 
 > 换过模型或改过代码后，要先按第 7 章停掉旧服务，再重新启动，否则启动器会复用旧进程、改动不生效。
@@ -492,10 +507,11 @@ Get-NetTCPConnection -State Listen -LocalPort 5173,8080,8000,11434,3306 |
 
 ```powershell
 Set-Location -LiteralPath "$proj\ai-service"
+$env:ASR_BACKEND = 'whisper'     # 本节想先验证"最朴素的识别"；去掉这一行就是默认的 FunASR 后端
 python -m app.asr --language zh --device cpu ..\docs\demo-audio\zh-tracking.wav
 ```
 
-本机 CPU 实测输出（数字每次不同，文字应一致；加载权重时有几行进度条和 transformers 警告，可以忽略）：
+本机 CPU 实测输出（Whisper 后端；数字每次不同，文字应一致；加载权重时有几行进度条和 transformers 警告，可以忽略）：
 
 ```json
 {
@@ -526,7 +542,7 @@ Set-Location -LiteralPath $proj
 curl.exe -sS -F "file=@docs/demo-audio/zh-tracking.wav" -F "language=zh" "http://127.0.0.1:8080/api/asr/transcribe"
 ```
 
-经 Java 转发后的返回（字段为驼峰式；下面是手选 `language=zh`，所以没有 `lid*` 字段）：
+经 Java 转发后的返回（下面这份是**用 `-AsrBackend whisper` 启动**、手选 `language=zh` 的结果，所以没有 `lid*` 字段；默认 funasr 启动时的返回带 LID 字段，见第 13 章）：
 
 ```json
 {"text":"请问,我在哪里可以查看订单的物流进度?","languageHint":"zh","audioSeconds":5.493,"transcribeMs":5721.1,"loadMs":10189.1,"model":"whisper-large-v3-turbo","device":"cpu","lidLanguage":null,"lidLanguageCode":null,"lidLanguageName":null,"lidConfidence":null,"lidWindowAgreement":null,"asrBackend":"whisper","fallbackApplied":false,"fallbackReason":null}
@@ -661,7 +677,7 @@ $env:WHISPER_MODEL_PATH = 'D:\models\whisper-large-v3-turbo'
 
 ### 9.2 切换 / 更换 FunASR 模型
 
-1. 后端切到 FunASR：`-AsrBackend funasr`，或 `$env:ASR_BACKEND='funasr'`。
+1. 确认走 FunASR：默认就是（`configs\lid_asr.json` 的 `asr.backend=funasr`），也可显式 `-AsrBackend funasr`；切回 Whisper 用 `-AsrBackend whisper` 或 `$env:ASR_BACKEND='whisper'`。
 2. 模型目录下必须有这些文件，缺一个就启动失败：
 
 ```text
@@ -675,10 +691,12 @@ Fun-ASR-MLT-Nano-2512\
     └── tokenizer.json
 ```
 
-3. 换成自己微调的模型时，把完整导出包放在 `offical_code\FunAudioLLM\` 下与基线并列，再改 [asr.py](ai-service/app/asr.py) 里的：
+3. 换成自己微调的模型时，把完整导出包放在 `offical_code\FunAudioLLM\` 下与基线并列，然后改 [ai-service/configs/lid_asr.json](ai-service/configs/lid_asr.json) 里对应路由的 `path`（想让部分语种走微调模型，就在 `models` 里加一项、在 `routes` 里指过去，代码不用改）：
 
-```python
-FUNASR_MODEL = RESOURCES / "FunAudioLLM" / "Fun-ASR-MLT-Nano-2512-ft-v1"
+```json
+"models": {
+  "mlt-nano": { "path": "../../offical_code/FunAudioLLM/Fun-ASR-MLT-Nano-2512-ft-v1", "...": "..." }
+}
 ```
 
 4. 只想校验权重是不是你要的那份：
