@@ -1,10 +1,14 @@
 """检查聊天请求是否仅向模型提供本轮匹配的业务指引。"""
 
 import unittest
+from typing import get_args
 
 from app.intent import Intent
-from app.knowledge import ARTICLES, LANGUAGES
+from app.knowledge import ARTICLES, LANGUAGES, Language
 from app.main import ChatRequest, chat_payload
+
+# 界面可选的 15 个语种；没有词条字段的语种，指引正文回退英文字段。
+LID_LANGUAGES = get_args(Language)
 
 
 class ChatKnowledgeTests(unittest.TestCase):
@@ -43,9 +47,10 @@ class ChatKnowledgeTests(unittest.TestCase):
 
     def test_every_language_uses_its_own_guidance(self):
         question = "배송 현황은 어디에서 확인할 수 있나요?"
-        for language in LANGUAGES:
+        for language in LID_LANGUAGES:
+            field = language if language in LANGUAGES else "en"
             self.assert_guidance(ChatRequest(message=question, reply_language=language),
-                                 Intent.TRACKING, language)
+                                 Intent.TRACKING, field)
 
     def test_follow_up_and_new_topic(self):
         history = [

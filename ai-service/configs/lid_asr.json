@@ -1,0 +1,96 @@
+{
+  "_comment": "LID + FunASR 路由流水线集中配置。相对路径以项目根目录（ai-service 的上一级）为基准。所有键都可用同名环境变量覆盖，见 app/config.py 的 _ENV_OVERRIDES。",
+  "version": 1,
+
+  "audio": {
+    "sample_rate": 16000,
+    "max_seconds": 30,
+    "allowed_upload_formats": ["WAV", "WAVEX", "MP3", "MPEG", "FLAC", "OGG"],
+    "allowed_upload_channels": [1, 2],
+    "allowed_upload_rates": [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000],
+    "enable_ffmpeg_fallback": true
+  },
+
+  "lid": {
+    "checkpoint": "models/w2v_base_lid15_v2/ckpt_best.pt",
+    "wav2vec_checkpoint": "fairseq_lid/checkpoints/wav2vec_small.pt",
+    "data_dir": "../../offical_code/data_lid_v2",
+    "code_dir": "fairseq_lid",
+    "device": "auto",
+    "window_seconds": 5.0,
+    "hop_seconds": 1.0,
+    "min_seconds": 0.5,
+    "confidence_threshold": 0.6,
+    "min_margin": 0.15,
+    "min_window_agreement": 0.5,
+    "fallback_language": "cmn",
+    "enabled": true
+  },
+
+  "asr": {
+    "backend": "funasr",
+    "fallback_backend": "whisper",
+    "device": "auto",
+    "funasr": {
+      "source_dir": "../../offical_code/FunASR",
+      "default_route": "mlt-nano",
+      "models": {
+        "mlt-nano": {
+          "display_name": "Fun-ASR-MLT-Nano-2512",
+          "path": "../../offical_code/FunAudioLLM/Fun-ASR-MLT-Nano-2512",
+          "required_files": [
+            "configuration.json",
+            "config.yaml",
+            "model.pt",
+            "multilingual.tiktoken",
+            "Qwen3-0.6B/config.json",
+            "Qwen3-0.6B/tokenizer.json"
+          ],
+          "languages": [
+            "cmn", "eng", "yue", "jpn", "kor", "vie", "ind", "tha", "msa",
+            "tgl", "ara", "hin", "por", "nld", "pol"
+          ]
+        }
+      },
+      "routes": {
+        "cmn": "mlt-nano",
+        "eng": "mlt-nano",
+        "yue": "mlt-nano",
+        "jpn": "mlt-nano",
+        "kor": "mlt-nano",
+        "vie": "mlt-nano",
+        "ind": "mlt-nano",
+        "tha": "mlt-nano",
+        "msa": "mlt-nano",
+        "tgl": "mlt-nano",
+        "ara": "mlt-nano",
+        "hin": "mlt-nano",
+        "por": "mlt-nano",
+        "nld": "mlt-nano",
+        "pol": "mlt-nano"
+      }
+    },
+    "whisper": {
+      "display_name": "whisper-large-v3-turbo",
+      "model_path": "C:/Users/ZLY/.cache/huggingface/hub/models--openai--whisper-large-v3-turbo"
+    }
+  },
+
+  "languages": {
+    "cmn": {"code1": "zh", "name": "中文", "funasr_prompt": "中文", "whisper_name": "chinese"},
+    "eng": {"code1": "en", "name": "英文", "funasr_prompt": "英文", "whisper_name": "english"},
+    "yue": {"code1": "yue", "name": "粤语", "funasr_prompt": "粤语", "whisper_name": "chinese"},
+    "jpn": {"code1": "ja", "name": "日文", "funasr_prompt": "日文", "whisper_name": "japanese"},
+    "kor": {"code1": "ko", "name": "韩文", "funasr_prompt": "韩文", "whisper_name": "korean"},
+    "vie": {"code1": "vi", "name": "越南语", "funasr_prompt": "越南语", "whisper_name": "vietnamese"},
+    "ind": {"code1": "id", "name": "印尼语", "funasr_prompt": "印尼语", "whisper_name": "indonesian"},
+    "tha": {"code1": "th", "name": "泰语", "funasr_prompt": "泰语", "whisper_name": "thai"},
+    "msa": {"code1": "ms", "name": "马来语", "funasr_prompt": "马来语", "whisper_name": "malay"},
+    "tgl": {"code1": "tl", "name": "菲律宾语", "funasr_prompt": "菲律宾语", "whisper_name": "tagalog"},
+    "ara": {"code1": "ar", "name": "阿拉伯语", "funasr_prompt": "阿拉伯语", "whisper_name": "arabic"},
+    "hin": {"code1": "hi", "name": "印地语", "funasr_prompt": "印地语", "whisper_name": "hindi"},
+    "por": {"code1": "pt", "name": "葡萄牙语", "funasr_prompt": "葡萄牙语", "whisper_name": "portuguese"},
+    "nld": {"code1": "nl", "name": "荷兰语", "funasr_prompt": "荷兰语", "whisper_name": "dutch"},
+    "pol": {"code1": "pl", "name": "波兰语", "funasr_prompt": "波兰语", "whisper_name": "polish"}
+  }
+}

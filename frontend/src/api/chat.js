@@ -25,6 +25,22 @@ export function deleteConversation(conversationId) {
   return request.delete(`/chat/conversations/${conversationId}`)
 }
 
+// 识别语种：auto 时取 LID 的结论（lid_*），手选语种时 LID 不跑，用所选的语种。
+function detectedLanguage(data, requested) {
+  const code = String(data?.lidLanguageCode || data?.lidLanguage || requested || '')
+    .trim()
+    .toLowerCase()
+  // auto 且 LID 没有给出结论（例如降级到兜底后端）时不展示，避免猜语种。
+  if (!code || code === 'auto') return null
+  const confidence = Number(data?.lidConfidence)
+  return {
+    code,
+    name: data?.lidLanguageName || '',
+    confidence: Number.isFinite(confidence) ? confidence : null,
+    fallback: data?.fallbackApplied === true
+  }
+}
+
 export async function transcribeAudio(file, language, signal) {
   const form = new FormData()
   form.append('file', file)
@@ -37,7 +53,10 @@ export async function transcribeAudio(file, language, signal) {
   if (typeof data?.text !== 'string' || !data.text.trim()) {
     throw new ServiceError('noSpeech')
   }
-  return data.text.trim()
+  return {
+    text: data.text.trim(),
+    language: detectedLanguage(data, language)
+  }
 }
 
 export function sendMessage(conversationId, content, replyLanguage) {

@@ -1,0 +1,107 @@
+{
+  "seg5s_train": {
+    "num_utts": 619,
+    "hours": 0.8589,
+    "per_language": {
+      "cmn": 40,
+      "eng": 40,
+      "yue": 40,
+      "jpn": 40,
+      "kor": 40,
+      "vie": 40,
+      "ind": 40,
+      "tha": 40,
+      "msa": 55,
+      "tgl": 45,
+      "ara": 40,
+      "hin": 40,
+      "por": 39,
+      "nld": 40,
+      "pol": 40
+    }
+  },
+  "seg5s_valid": {
+    "num_utts": 154,
+    "hours": 0.2139,
+    "per_language": {
+      "cmn": 10,
+      "eng": 10,
+      "yue": 10,
+      "jpn": 10,
+      "kor": 10,
+      "vie": 10,
+      "ind": 9,
+      "tha": 10,
+      "msa": 15,
+      "tgl": 10,
+      "ara": 10,
+      "hin": 10,
+      "por": 10,
+      "nld": 10,
+      "pol": 10
+    }
+  },
+  "seg5s_test": {
+    "num_utts": 155,
+    "hours": 0.2153,
+    "per_language": {
+      "cmn": 10,
+      "eng": 10,
+      "yue": 10,
+      "jpn": 10,
+      "kor": 10,
+      "vie": 10,
+      "ind": 10,
+      "tha": 10,
+      "msa": 15,
+      "tgl": 10,
+      "ara": 10,
+      "hin": 10,
+      "por": 10,
+      "nld": 10,
+      "pol": 10
+    }
+  },
+  "utt_test": {
+    "num_utts": 31,
+    "hours": 0.2153,
+    "per_language": {
+      "cmn": 2,
+      "eng": 2,
+      "yue": 2,
+      "jpn": 2,
+      "kor": 2,
+      "vie": 2,
+      "ind": 2,
+      "tha": 2,
+      "msa": 3,
+      "tgl": 2,
+      "ara": 2,
+      "hin": 2,
+      "por": 2,
+      "nld": 2,
+      "pol": 2
+    }
+  },
+  "dataset": {
+    "labels": [
+      "cmn",
+      "eng",
+      "yue",
+      "jpn",
+      "kor",
+      "vie",
+      "ind",
+      "tha",
+      "msa",
+      "tgl",
+      "ara",
+      "hin",
+      "por",
+      "nld",
+      "pol"
+    ],
+    "num_labels": 15,
+    "data_dir": "E:\\DOCUMENT\\shcool_class\\SDXX_theory_class\\Final_exam\\offical_code\\fairseq_lid\\data_lid"
+  }
+}

@@ -45,12 +45,36 @@ Thumbs.db
 application-local.yml
 application-local.properties
 
+# ========== 模型权重（体积大，按文档放到本地目录） ==========
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+
 # ========== 大体积外部资源（放在仓库外，按 README 自行准备） ==========
 offical_code/
-data/
-document/
 models/
+document/
+data/*
+# 数据集说明文档随仓库分发，音频与清单自行采集
+!data/README.md
+
+# ========== LID 训练产物（checkpoints / runs / 增强数据各占数百 MB～数 GB） ==========
+fairseq_lid/checkpoints/
+fairseq_lid/runs/
+fairseq_lid/data_lid_aug/
+
+# ========== 独立仓库，不属于本项目（origin: yinhao0214/AudioSpider） ==========
+AudioSpider/
 
 # ========== 课程报告与打包文件（体积大，不纳入源码仓库） ==========
 *.docx
 *.rar
+
+# ========== 本地草稿与模板残留（无引用，保留在本机不入库） ==========
+仓库地址.txt
+ai-service/app/mian.txt
+frontend/src/assets/
+frontend/src/components/HelloWorld.vue

@@ -51,10 +51,11 @@ async function upload(job, file) {
   if (active !== job) return
   stage.value = 'uploading'
   try {
-    const text = await transcribeAudio(file, language.value, job.controller.signal)
+    // 识别结果包含文字与识别出的语种（language 可能为 null）。
+    const result = await transcribeAudio(file, language.value, job.controller.signal)
     if (active !== job) return
     cancel()
-    emit('result', text)
+    emit('result', result)
   } catch (error) {
     fail(job, voiceErrorKey(error))
   }

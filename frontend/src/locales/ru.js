@@ -52,6 +52,8 @@ export default {
   send: 'Отправить',
   voice: 'Голосовой ввод',
   speechLanguage: 'Язык записи',
+  detectedLanguage: 'Распознанный язык',
+  lowConfidence: 'Низкая уверенность, использован резервный язык',
   auto: 'Автоопределение',
   record: 'Записать',
   upload: 'Загрузить аудио',

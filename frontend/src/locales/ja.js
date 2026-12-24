@@ -52,6 +52,8 @@ export default {
   send: '送信',
   voice: '音声入力',
   speechLanguage: '音声認識の言語',
+  detectedLanguage: '判別された言語',
+  lowConfidence: '確信度が低いため、代替の言語で処理しました',
   auto: '自動判別',
   record: '録音開始',
   upload: '音声ファイルを選択',

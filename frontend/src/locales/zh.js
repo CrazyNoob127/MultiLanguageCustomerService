@@ -52,6 +52,8 @@ export default {
   send: '发送消息',
   voice: '语音输入',
   speechLanguage: '识别语种',
+  detectedLanguage: '识别出的语种',
+  lowConfidence: '置信度偏低，已按兜底语种处理',
   auto: '自动识别',
   record: '开始录音',
   upload: '上传音频',

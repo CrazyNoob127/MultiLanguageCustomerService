@@ -4,7 +4,7 @@ param(
     [switch]$NoBrowser,
     [string]$PythonHome = 'D:\Anaconda\envs\SDXX',
     [ValidateSet('whisper', 'funasr')]
-    [string]$AsrBackend = 'whisper',
+    [string]$AsrBackend = 'funasr',
     [string]$WhisperModelPath = 'C:\Users\ZLY\.cache\huggingface\hub\models--openai--whisper-large-v3-turbo',
     [ValidatePattern('^[a-zA-Z0-9_-]+$')]
     [string]$MySqlService = 'MySQL80'

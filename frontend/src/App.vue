@@ -2,7 +2,7 @@
 import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import VoiceInput from './components/VoiceInput.vue'
-import { ui, uiLanguage, locale, languages } from './uiLanguage'
+import { ui, uiLanguage, locale, languages, languageLabel } from './uiLanguage'
 import { ServiceError } from './api/errors'
 import {
   createConversation,
@@ -17,6 +17,8 @@ const messages = ref([])
 const currentConversationId = ref(null)
 
 const inputText = ref('')
+// 最近一次语音转写识别出的语种，用于在识别结果旁标注「识别语种」。
+const recognizedLanguage = ref(null)
 // 未发送的语音和文字草稿只留在当前页面，避免切换会话时误发。
 const drafts = new Map()
 const loading = ref(true)
@@ -48,7 +50,10 @@ function updateVoiceState(busy) {
   }
 }
 
-async function appendTranscript(text) {
+async function appendTranscript(result) {
+  // 语音组件回传 { text, language }；language 为识别出的语种，可能为空。
+  const text = typeof result === 'string' ? result : result?.text
+  if (!text) return
   const draft = inputText.value
   const next = draft + (draft && !/\s$/.test(draft) ? '\n' : '') + text
   if (next.length > 5000) {
@@ -56,9 +61,14 @@ async function appendTranscript(text) {
     return
   }
   inputText.value = next
+  recognizedLanguage.value = result?.language ?? null
   statusNote.value = 'review'
   await nextTick()
   composer.value?.focus()
+}
+
+function confidenceText(value) {
+  return `${Math.round(value * 100)}%`
 }
 
 function stopGenerating() {
@@ -77,6 +87,7 @@ function activateConversation(id, history) {
     drafts.delete(id)
     if (inputText.value) statusNote.value = 'restored'
   }
+  recognizedLanguage.value = null
   currentConversationId.value = id
   messages.value = history
 }
@@ -200,6 +211,7 @@ async function handleSend() {
     reply.value
   ]
   inputText.value = ''
+  recognizedLanguage.value = null
   await scrollToBottom()
 
   try {
@@ -467,6 +479,17 @@ onMounted(async () => {
             @result="appendTranscript"
             @error="errorMessage = $event"
           />
+          <p v-if="recognizedLanguage" class="recognized-language" role="status">
+            <span class="recognized-title">{{ ui.detectedLanguage }}</span>
+            <strong class="recognized-name">{{ languageLabel(recognizedLanguage.code) }}</strong>
+            <span class="recognized-code">{{ recognizedLanguage.code }}</span>
+            <span v-if="recognizedLanguage.confidence !== null" class="recognized-confidence">
+              {{ confidenceText(recognizedLanguage.confidence) }}
+            </span>
+            <span v-if="recognizedLanguage.fallback" class="recognized-low">
+              {{ ui.lowConfidence }}
+            </span>
+          </p>
           <el-input
             ref="composer"
             v-model="inputText"
@@ -906,6 +929,43 @@ body {
   border: none;
   box-shadow: none;
   padding: 8px;
+}
+
+/* 识别结果上标注的识别语种 */
+.recognized-language {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 5px 4px;
+  font-size: 12px;
+  color: #52627b;
+}
+
+.recognized-title {
+  color: #8993a4;
+}
+
+.recognized-name {
+  color: #1f3f70;
+}
+
+.recognized-code {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #eef3fb;
+  color: #5b6c86;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.recognized-confidence {
+  color: #1a7f4b;
+  font-variant-numeric: tabular-nums;
+}
+
+.recognized-low {
+  color: #b42318;
 }
 
 .input-actions {

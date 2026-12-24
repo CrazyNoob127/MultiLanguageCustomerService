@@ -6,3 +6,13 @@ python-multipart
 requests
 numpy
 soundfile>=0.12
+
+# ---- LID 语种识别 + FunASR 路由流水线（新增）----
+# transformers：Whisper 兜底后端需要（WhisperForConditionalGeneration / WhisperProcessor）
+transformers
+# torch / torchaudio：LID 分类器与所有 ASR 后端的计算引擎。体积大且必须匹配本机 CUDA，
+# 因此不在这里写死，按 README 4.2 的方式单独安装：
+#   python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
+# fairseq：不通过 pip 安装，代码从 offical_code\fairseq 源码目录引导（fairseq_lid/fairseq_bootstrap.py）
+# omegaconf：fairseq_lid 构造 audio_classification 任务配置时需要，随 fairseq 一并装好
+# FunASR：不通过 pip 安装，代码从 offical_code\FunASR 源码目录引导（app/asr_pool.py）

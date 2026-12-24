@@ -52,6 +52,8 @@ export default {
   send: 'Envoyer',
   voice: 'Saisie vocale',
   speechLanguage: "Langue de l'audio",
+  detectedLanguage: 'Langue détectée',
+  lowConfidence: 'Confiance faible, langue de repli utilisée',
   auto: 'Détection automatique',
   record: 'Enregistrer',
   upload: 'Importer un audio',

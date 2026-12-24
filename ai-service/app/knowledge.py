@@ -1,4 +1,4 @@
-"""八语电商客服演示指引，按意图精确检索。内容由项目原有客服提示整理。"""
+"""电商客服演示指引，按意图精确检索。语种口径与 LID 的 15 个语种类别一致。"""
 
 from typing import Literal
 
@@ -7,10 +7,15 @@ from pydantic import BaseModel
 from .intent import Intent, IntentResult
 
 
-Language = Literal["zh", "en", "ja", "ko", "es", "fr", "de", "ru"]
+# 界面可选与可回复的语种：LID 的 15 类，按 ISO 639-3 → 常用两位代码登记。
+Language = Literal[
+    "zh", "en", "yue", "ja", "ko", "vi", "id", "th", "ms", "tl",
+    "ar", "hi", "pt", "nl", "pl",
+]
 
-# 词条按语言字段存放，检索时只取与回复语言一致的一条。
-LANGUAGES: tuple[Language, ...] = ("zh", "en", "ja", "ko", "es", "fr", "de", "ru")
+# 词条字段仍按 8 个语种维护（zh/en/ja/ko/es/fr/de/ru），其余语种检索时回退英文字段。
+LANGUAGES: tuple[str, ...] = ("zh", "en", "ja", "ko", "es", "fr", "de", "ru")
+ARTICLE_FALLBACK = "en"
 
 
 class Article(BaseModel, frozen=True):
@@ -97,13 +102,18 @@ ARTICLES = {
 
 
 def retrieve(classification: IntentResult, language: Language) -> RetrievalResult:
-    """历史回忆由会话记录处理，未知问题不附加无关业务指引。"""
+    """历史回忆由会话记录处理，未知问题不附加无关业务指引。
+
+    15 个可选语种中有 11 个（yue、vi、id、th、ms、tl、ar、hi、pt、nl、pl）没有词条字段，
+    其指引正文统一回退英文字段，并在结果中如实返回实际使用的字段语种。
+    """
     article = ARTICLES.get(classification.intent)
     match = None
     if article is not None:
+        text_language = language if language in LANGUAGES else ARTICLE_FALLBACK
         match = KnowledgeMatch(
             id=article.id,
-            language=language,
-            text=getattr(article, language),
+            language=text_language,
+            text=getattr(article, text_language),
         )
     return RetrievalResult(classification=classification, article=match)

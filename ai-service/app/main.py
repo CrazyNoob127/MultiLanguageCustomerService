@@ -126,6 +126,22 @@ EMPTY_HISTORY = {
     "ru": "Предыдущих сообщений нет. Кратко сообщите об этом, не догадываясь и не запрашивая данные заказа.",
 }
 
+# 提示词模板只按上表 8 个语种维护。界面清单已对齐 LID 的 15 个语种类别，
+# 其中 yue / vi / id / th / ms / tl / ar / hi / pt / nl / pl 没有专属模板，统一回退英文模板。
+PROMPT_FALLBACK = "en"
+PROMPT_LANGUAGES = tuple(SERVICE_PROMPTS)
+
+
+def prompt_language(language: str) -> str:
+    """把界面语种收敛到存在提示词模板的语种，缺失时回退英文。"""
+    return language if language in PROMPT_LANGUAGES else PROMPT_FALLBACK
+
+
+def reply_guidance(language: str) -> str:
+    """回复语言指令：没有对应语句时回退英文，保证跨语种追问仍被约束在同一种语言。"""
+    return REPLY_GUIDANCE.get(language) or REPLY_GUIDANCE[PROMPT_FALLBACK]
+
+
 app = FastAPI(
     title="Multi-Language Customer Service AI",
     description="Local AI Service powered by Ollama and FunASR",
@@ -296,8 +312,8 @@ _LATIN_HINTS = (
 )
 
 
-def infer_guidance_language(message: str) -> Language:
-    """旧客户端未指定回复语言时，仅为选取指引文本估计语种。"""
+def infer_guidance_language(message: str) -> str:
+    """旧客户端未指定回复语言时，仅为选取指引文本估计语种；无专属模板的语种由 prompt_language 回退英文。"""
     if re.search(r"[가-힣]", message):
         return "ko"
     if re.search(r"[ぁ-んァ-ヶ]", message):
@@ -318,14 +334,14 @@ def infer_guidance_language(message: str) -> Language:
 def chat_payload(request: ChatRequest, *, stream: bool):
     user_message, history, intent = question_context(request)
     language = request.reply_language
-    guidance_language = language or infer_guidance_language(user_message)
+    guidance_language = prompt_language(language or infer_guidance_language(user_message))
     article = retrieve(intent, guidance_language).article
     # 只注入项目知识库正文，历史和用户原文保持各自的角色。
     # 旧客户端省略回复语言时也用同一语种的系统提示，避免跨语种指令叠加。
     prompt = SERVICE_PROMPTS[guidance_language]
     if article:
         prompt += "\n" + GUIDANCE_LABELS[guidance_language] + "\n" + article.text
-    instruction = REPLY_GUIDANCE[language] if language else "用用户指定的语言或最新问题的语言作答。"
+    instruction = reply_guidance(language) if language else "用用户指定的语言或最新问题的语言作答。"
     prompt += "\n" + instruction
     if article:
         if guidance_language == "en" and intent.intent == Intent.TRACKING:
@@ -347,7 +363,7 @@ def chat_payload(request: ChatRequest, *, stream: bool):
     ]
     if language:
         # 跨语言追问时模型容易沿用上一轮语言。只在模型输入末尾重申要求，不写入会话。
-        messages.append({"role": "user", "content": REPLY_GUIDANCE[language]})
+        messages.append({"role": "user", "content": reply_guidance(language)})
     return {
         "model": MODEL_NAME,
         "messages": messages,

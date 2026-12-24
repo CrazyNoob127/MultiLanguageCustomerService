@@ -52,6 +52,8 @@ export default {
   send: 'Send',
   voice: 'Voice input',
   speechLanguage: 'Speech language',
+  detectedLanguage: 'Detected language',
+  lowConfidence: 'Low confidence, fallback language used',
   auto: 'Auto-detect',
   record: 'Record',
   upload: 'Upload audio',

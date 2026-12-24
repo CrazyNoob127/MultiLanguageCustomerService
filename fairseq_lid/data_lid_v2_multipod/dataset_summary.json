@@ -1,0 +1,341 @@
+{
+  "seg5s_train": {
+    "num_utts": 1868,
+    "minutes": 155.6,
+    "per_language": {
+      "cmn": 160,
+      "eng": 120,
+      "yue": 140,
+      "jpn": 140,
+      "kor": 120,
+      "vie": 120,
+      "ind": 119,
+      "tha": 120,
+      "msa": 145,
+      "tgl": 65,
+      "ara": 120,
+      "hin": 120,
+      "por": 139,
+      "nld": 120,
+      "pol": 120
+    }
+  },
+  "seg5s_valid": {
+    "num_utts": 225,
+    "minutes": 18.8,
+    "per_language": {
+      "cmn": 15,
+      "eng": 15,
+      "yue": 15,
+      "jpn": 15,
+      "kor": 15,
+      "vie": 15,
+      "ind": 15,
+      "tha": 15,
+      "msa": 15,
+      "tgl": 15,
+      "ara": 15,
+      "hin": 15,
+      "por": 15,
+      "nld": 15,
+      "pol": 15
+    }
+  },
+  "seg5s_test": {
+    "num_utts": 518,
+    "minutes": 43.2,
+    "per_language": {
+      "cmn": 65,
+      "eng": 45,
+      "yue": 15,
+      "jpn": 25,
+      "kor": 25,
+      "vie": 43,
+      "ind": 10,
+      "tha": 45,
+      "msa": 60,
+      "tgl": 25,
+      "ara": 45,
+      "hin": 15,
+      "por": 45,
+      "nld": 25,
+      "pol": 30
+    }
+  },
+  "utt_test": {
+    "num_utts": 104,
+    "per_language": {
+      "cmn": 13,
+      "eng": 9,
+      "yue": 3,
+      "jpn": 5,
+      "kor": 5,
+      "vie": 9,
+      "ind": 2,
+      "tha": 9,
+      "msa": 12,
+      "tgl": 5,
+      "ara": 9,
+      "hin": 3,
+      "por": 9,
+      "nld": 5,
+      "pol": 6
+    }
+  },
+  "podcasts": {
+    "ara": {
+      "train": [
+        "بودكاست أريـــكة",
+        "بودكاست إرث",
+        "بودكاست براح",
+        "بودكاست خير جليس",
+        "بودكاست روايتهم"
+      ],
+      "valid": [
+        "بودكاست مربّع | مع حاتم النجار"
+      ],
+      "test": [
+        "بودكاست مربّع | مع حاتم النجار",
+        "بودكاست وسق",
+        "سمبوسة رمضان"
+      ]
+    },
+    "cmn": {
+      "train": [
+        "【英语播客】Yeah, Why Not",
+        "兰亭思叙｜李思思个人播客",
+        "十点读书官方播客",
+        "怡楽播客",
+        "播客公社",
+        "放个播客",
+        "长点脑子"
+      ],
+      "valid": [
+        "菠萝油子丨成年人听的动漫播客"
+      ],
+      "test": [
+        "菠萝油子丨成年人听的动漫播客",
+        "講俾你聽（粵語播客）",
+        "超级游文化",
+        "跑火车播客"
+      ]
+    },
+    "eng": {
+      "train": [
+        "COLD",
+        "Locked On Bills - Daily Podcast On The Buffalo Bills",
+        "Moms and Mysteries: A True Crime Podcast",
+        "One on One with Robert Doar",
+        "The NPR Politics Podcast"
+      ],
+      "valid": [
+        "Podcast: The Ride"
+      ],
+      "test": [
+        "Podcast: The Ride",
+        "Spitballers Comedy Podcast",
+        "The Max Lucado Encouraging Word Podcast"
+      ]
+    },
+    "hin": {
+      "train": [
+        "Bhagavad Gita (Hindi)",
+        "Big Story Hindi",
+        "Chanakya Neeti (Sutra Sahit)",
+        "Daybreak",
+        "The Daily Brief"
+      ],
+      "valid": [
+        "Acquired"
+      ],
+      "test": [
+        "Hanuman Chalisa"
+      ]
+    },
+    "ind": {
+      "train": [
+        "CantoBooks — Buku audio klasik (Bahasa Indonesia) | Buku yang saya bacakan untuk putri saya",
+        "Cerita Nabi dan Rasul",
+        "Dongeng Paman Gery",
+        "OPTIS (Obrolan Para Tifosi Sepakbola)",
+        "iniKaidan (cerita horror Jepang)"
+      ],
+      "valid": [
+        "Self Healing"
+      ],
+      "test": [
+        "HAHA Podcast",
+        "Self Healing"
+      ]
+    },
+    "jpn": {
+      "train": [
+        "まさやん・田名網のポッドキャスト酒場",
+        "ポッドキャストが出来るまで",
+        "ポッドキャストのポッドキャスト",
+        "ポッドキャスト研究室",
+        "土井善晴とクリス智子が料理を哲学するポッドキャスト supported by ZOJIRUSHI",
+        "小泉進次郎のポッドキャスト"
+      ],
+      "valid": [
+        "好書好日 本好きの昼休み"
+      ],
+      "test": [
+        "で、売上になるんですか？～ポッドキャストとマーケの話～ #うりなる",
+        "ポッドキャストをはじめたい",
+        "好書好日 本好きの昼休み"
+      ]
+    },
+    "kor": {
+      "train": [
+        "SBS 낮 종합뉴스",
+        "SBS 뉴스 - 경제",
+        "닌차 - 언어 학습 팟캐스트",
+        "레이나의 HOT뉴스, POP영어",
+        "아침& 뉴스, 류수민입니다"
+      ],
+      "valid": [
+        "일일 뉴스 요약"
+      ],
+      "test": [
+        "일일 뉴스 요약",
+        "출퇴근 AB뉴스"
+      ]
+    },
+    "msa": {
+      "train": [
+        "BAH-Cerita - SYOK Podcast [EM]",
+        "Berbulu dengan Burn - SYOK Podcast [BM]",
+        "Borak Selebriti - Radio Station [BM]",
+        "Cerita Hantu Seram - SYOK Podcast [BM]",
+        "Cerita Rumah Hantu Ceria Popstar XTRA - SYOK Podcast [BM]",
+        "Mengubah Sejarah (MALAY) - Menulis semula cerita"
+      ],
+      "valid": [
+        "Seram - SYOK Podcast [BM]"
+      ],
+      "test": [
+        "Ruang Cerita ZAYAN - Radio Station [BM]",
+        "Seram - SYOK Podcast [BM]",
+        "SynapseLingo Belajar Bahasa Inggeris",
+        "Ulangan Bekpes Hot"
+      ]
+    },
+    "nld": {
+      "train": [
+        "De verhalen podcast",
+        "Een rugzak vol verhalen",
+        "Huys der Verhalen",
+        "Ibiza Stories: De Podcast",
+        "Voedingsgeneeskunde podcasts"
+      ],
+      "valid": [
+        "Verhalen uit het oude theater"
+      ],
+      "test": [
+        "Verhalen uit het oude theater",
+        "Verhalen van toen"
+      ]
+    },
+    "pol": {
+      "train": [
+        "Historia za historię",
+        "Milanówek - historie nieoczywiste",
+        "PKP - łączymy ludzi, miejsca i historie",
+        "Poznańskie Historie",
+        "Łódź+ Wiadomości"
+      ],
+      "valid": [
+        "Prawdziwe historie"
+      ],
+      "test": [
+        "Prawdziwe historie",
+        "The Louis Theroux Podcast",
+        "Wiadomości z Polski w prostym niemieckim"
+      ]
+    },
+    "por": {
+      "train": [
+        "Antena 1 - Notícias",
+        "As Notícias Mais Recentes da CBN",
+        "Aventuras em Sonholândia 🌙 Histórias para Dormir",
+        "CBN Primeiras Notícias - Frederico Goulart",
+        "Noticias e Musicas",
+        "Notícias do Dia Itatiaia"
+      ],
+      "valid": [
+        "Não Inviabilize apresenta: Histórias da Firma"
+      ],
+      "test": [
+        "Não Inviabilize apresenta: Histórias da Firma",
+        "Outras Histórias",
+        "Tilibou: histórias para dormir para crianças · histórias infantis para acalmar"
+      ]
+    },
+    "tgl": {
+      "train": [
+        "Pagbabago ng Kasaysayan - Muling pagsulat ng kuwento (Filipino/Tagalog)",
+        "Pinoy Pride - Pinoy Pride"
+      ],
+      "valid": [
+        "KuwenTuhanan: Kuwento at Tahanan nina Kuya Pocholo, Potpot at Junggoy"
+      ],
+      "test": [
+        "KuwenTuhanan: Kuwento at Tahanan nina Kuya Pocholo, Potpot at Junggoy",
+        "Ministry, International na Journal para sa mga Pastor (Tagalog)"
+      ]
+    },
+    "tha": {
+      "train": [
+        "Thai PBS World Podcast - รู้ข่าว รู้ภาษาอังกฤษ",
+        "Why It MATTERs คุยข่าวให้เกี่ยวกับคุณ",
+        "กลับไปสู่ข่าวประเสริฐของน้ำและพระวิญญาณ",
+        "ข่าวสดสายตรงจากวีโอเอ ภาคภาษาไทย 8:30–9:00 น. - วอยซ์ ออฟ อเมริกา",
+        "พอดแคสต์ธรรมะ ใจบันดาลแรง"
+      ],
+      "valid": [
+        "ประเด็นวันนี้"
+      ],
+      "test": [
+        "ประเด็นวันนี้",
+        "เรื่องเล่าข้างเตาถ่าน",
+        "เรื่องเล่าจากดาวดวงนั้น"
+      ]
+    },
+    "vie": {
+      "train": [
+        "Audio Truyện - Những câu chuyện kiếm hiệp hay và hấp dẫn nhất - WAVES",
+        "Chuyện Lạ Kỳ Thú - Những câu chuyện lạ và bí ẩn trên thế giới - WAVES",
+        "DIALØGUE Tiếng Việt — AI Tin tức hàng ngày",
+        "NGƯỜI VIỆT NEWS - Cập nhật những tin tức về người Việt trên toàn thế giới - WAVES",
+        "Nao Đài Loan – Tin tức tiếng Việt"
+      ],
+      "valid": [
+        "Phước Puu và 29011997 Câu Chuyện Của Anh Ấy - WAVES"
+      ],
+      "test": [
+        "Phước Puu và 29011997 Câu Chuyện Của Anh Ấy - WAVES",
+        "Storypie: Những Câu Chuyện Âm Thanh Kỳ Diệu cho Trẻ Em",
+        "Tin tức | Podcast Tuổi Trẻ Online"
+      ]
+    },
+    "yue": {
+      "train": [
+        "夠鐘瞓覺 (廣東話,粵語) 小朋友的睡前小故事",
+        "小房间（粤语）",
+        "廣東話聖經故事+心靈片語 | Bible Stories+Soul Whispers in Cantonese",
+        "斋TALK | 粤语FM",
+        "職女聲 (粵語/廣東話)",
+        "講俾你聽（粵語播客）"
+      ],
+      "valid": [
+        "點點粵：廣東話讀書會"
+      ],
+      "test": [
+        "「尴卵尬」粤语播客",
+        "经典粤语歌曲800首"
+      ]
+    }
+  },
+  "rule": "每语种前 ceil(0.6*N) 档节目 -> train；再 1 档取 3 条 utt -> valid；其余 -> test"
+}

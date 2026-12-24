@@ -1,0 +1,15 @@
+cmn 40
+eng 40
+yue 40
+jpn 40
+kor 40
+vie 40
+ind 40
+tha 40
+msa 40
+tgl 35
+ara 40
+hin 40
+por 34
+nld 40
+pol 35

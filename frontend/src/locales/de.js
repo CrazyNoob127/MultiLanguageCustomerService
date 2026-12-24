@@ -52,6 +52,8 @@ export default {
   send: 'Senden',
   voice: 'Spracheingabe',
   speechLanguage: 'Sprache der Aufnahme',
+  detectedLanguage: 'Erkannte Sprache',
+  lowConfidence: 'Geringe Konfidenz, Ersatzsprache verwendet',
   auto: 'Automatisch erkennen',
   record: 'Aufnehmen',
   upload: 'Audio hochladen',

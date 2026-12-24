@@ -1,0 +1,15 @@
+cmn 160
+eng 120
+yue 140
+jpn 140
+kor 120
+vie 120
+ind 119
+tha 120
+msa 145
+tgl 65
+ara 120
+hin 120
+por 139
+nld 120
+pol 120

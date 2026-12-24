@@ -1,0 +1,343 @@
+{
+  "seg5s_train": {
+    "num_utts": 584,
+    "minutes": 48.6,
+    "per_language": {
+      "cmn": 40,
+      "eng": 40,
+      "yue": 40,
+      "jpn": 40,
+      "kor": 40,
+      "vie": 40,
+      "ind": 40,
+      "tha": 40,
+      "msa": 40,
+      "tgl": 35,
+      "ara": 40,
+      "hin": 40,
+      "por": 34,
+      "nld": 40,
+      "pol": 35
+    }
+  },
+  "seg5s_valid": {
+    "num_utts": 150,
+    "minutes": 12.5,
+    "per_language": {
+      "cmn": 10,
+      "eng": 10,
+      "yue": 10,
+      "jpn": 10,
+      "kor": 10,
+      "vie": 10,
+      "ind": 10,
+      "tha": 10,
+      "msa": 10,
+      "tgl": 10,
+      "ara": 10,
+      "hin": 10,
+      "por": 10,
+      "nld": 10,
+      "pol": 10
+    }
+  },
+  "seg5s_test": {
+    "num_utts": 1877,
+    "minutes": 156.4,
+    "per_language": {
+      "cmn": 190,
+      "eng": 130,
+      "yue": 120,
+      "jpn": 130,
+      "kor": 110,
+      "vie": 128,
+      "ind": 94,
+      "tha": 130,
+      "msa": 170,
+      "tgl": 60,
+      "ara": 130,
+      "hin": 100,
+      "por": 155,
+      "nld": 110,
+      "pol": 120
+    }
+  },
+  "utt_test": {
+    "num_utts": 376,
+    "per_language": {
+      "cmn": 38,
+      "eng": 26,
+      "yue": 24,
+      "jpn": 26,
+      "kor": 22,
+      "vie": 26,
+      "ind": 19,
+      "tha": 26,
+      "msa": 34,
+      "tgl": 12,
+      "ara": 26,
+      "hin": 20,
+      "por": 31,
+      "nld": 22,
+      "pol": 24
+    }
+  },
+  "podcasts": {
+    "cmn": {
+      "train": [
+        "长点脑子"
+      ],
+      "valid": [
+        "【英语播客】Yeah, Why Not"
+      ],
+      "test": [
+        "【英语播客】Yeah, Why Not",
+        "兰亭思叙｜李思思个人播客",
+        "十点读书官方播客",
+        "怡楽播客",
+        "播客公社",
+        "放个播客",
+        "菠萝油子丨成年人听的动漫播客",
+        "講俾你聽（粵語播客）",
+        "超级游文化",
+        "跑火车播客"
+      ]
+    },
+    "eng": {
+      "train": [
+        "The NPR Politics Podcast"
+      ],
+      "valid": [
+        "COLD"
+      ],
+      "test": [
+        "COLD",
+        "Locked On Bills - Daily Podcast On The Buffalo Bills",
+        "Moms and Mysteries: A True Crime Podcast",
+        "One on One with Robert Doar",
+        "Podcast: The Ride",
+        "Spitballers Comedy Podcast",
+        "The Max Lucado Encouraging Word Podcast"
+      ]
+    },
+    "yue": {
+      "train": [
+        "廣東話聖經故事+心靈片語 | Bible Stories+Soul Whispers in Cantonese"
+      ],
+      "valid": [
+        "夠鐘瞓覺 (廣東話,粵語) 小朋友的睡前小故事"
+      ],
+      "test": [
+        "「尴卵尬」粤语播客",
+        "夠鐘瞓覺 (廣東話,粵語) 小朋友的睡前小故事",
+        "小房间（粤语）",
+        "斋TALK | 粤语FM",
+        "经典粤语歌曲800首",
+        "職女聲 (粵語/廣東話)",
+        "講俾你聽（粵語播客）",
+        "點點粵：廣東話讀書會"
+      ]
+    },
+    "jpn": {
+      "train": [
+        "小泉進次郎のポッドキャスト"
+      ],
+      "valid": [
+        "まさやん・田名網のポッドキャスト酒場"
+      ],
+      "test": [
+        "で、売上になるんですか？～ポッドキャストとマーケの話～ #うりなる",
+        "まさやん・田名網のポッドキャスト酒場",
+        "ポッドキャストが出来るまで",
+        "ポッドキャストのポッドキャスト",
+        "ポッドキャストをはじめたい",
+        "ポッドキャスト研究室",
+        "土井善晴とクリス智子が料理を哲学するポッドキャスト supported by ZOJIRUSHI",
+        "好書好日 本好きの昼休み"
+      ]
+    },
+    "kor": {
+      "train": [
+        "닌차 - 언어 학습 팟캐스트"
+      ],
+      "valid": [
+        "SBS 낮 종합뉴스"
+      ],
+      "test": [
+        "SBS 낮 종합뉴스",
+        "SBS 뉴스 - 경제",
+        "레이나의 HOT뉴스, POP영어",
+        "아침& 뉴스, 류수민입니다",
+        "일일 뉴스 요약",
+        "출퇴근 AB뉴스"
+      ]
+    },
+    "vie": {
+      "train": [
+        "DIALØGUE Tiếng Việt — AI Tin tức hàng ngày"
+      ],
+      "valid": [
+        "Audio Truyện - Những câu chuyện kiếm hiệp hay và hấp dẫn nhất - WAVES"
+      ],
+      "test": [
+        "Audio Truyện - Những câu chuyện kiếm hiệp hay và hấp dẫn nhất - WAVES",
+        "Chuyện Lạ Kỳ Thú - Những câu chuyện lạ và bí ẩn trên thế giới - WAVES",
+        "NGƯỜI VIỆT NEWS - Cập nhật những tin tức về người Việt trên toàn thế giới - WAVES",
+        "Nao Đài Loan – Tin tức tiếng Việt",
+        "Phước Puu và 29011997 Câu Chuyện Của Anh Ấy - WAVES",
+        "Storypie: Những Câu Chuyện Âm Thanh Kỳ Diệu cho Trẻ Em",
+        "Tin tức | Podcast Tuổi Trẻ Online"
+      ]
+    },
+    "ind": {
+      "train": [
+        "iniKaidan (cerita horror Jepang)"
+      ],
+      "valid": [
+        "CantoBooks — Buku audio klasik (Bahasa Indonesia) | Buku yang saya bacakan untuk putri saya"
+      ],
+      "test": [
+        "CantoBooks — Buku audio klasik (Bahasa Indonesia) | Buku yang saya bacakan untuk putri saya",
+        "Cerita Nabi dan Rasul",
+        "Dongeng Paman Gery",
+        "HAHA Podcast",
+        "OPTIS (Obrolan Para Tifosi Sepakbola)",
+        "Self Healing"
+      ]
+    },
+    "tha": {
+      "train": [
+        "พอดแคสต์ธรรมะ ใจบันดาลแรง"
+      ],
+      "valid": [
+        "Thai PBS World Podcast - รู้ข่าว รู้ภาษาอังกฤษ"
+      ],
+      "test": [
+        "Thai PBS World Podcast - รู้ข่าว รู้ภาษาอังกฤษ",
+        "Why It MATTERs คุยข่าวให้เกี่ยวกับคุณ",
+        "กลับไปสู่ข่าวประเสริฐของน้ำและพระวิญญาณ",
+        "ข่าวสดสายตรงจากวีโอเอ ภาคภาษาไทย 8:30–9:00 น. - วอยซ์ ออฟ อเมริกา",
+        "ประเด็นวันนี้",
+        "เรื่องเล่าข้างเตาถ่าน",
+        "เรื่องเล่าจากดาวดวงนั้น"
+      ]
+    },
+    "msa": {
+      "train": [
+        "Cerita Hantu Seram - SYOK Podcast [BM]"
+      ],
+      "valid": [
+        "Mengubah Sejarah (MALAY) - Menulis semula cerita"
+      ],
+      "test": [
+        "BAH-Cerita - SYOK Podcast [EM]",
+        "Berbulu dengan Burn - SYOK Podcast [BM]",
+        "Borak Selebriti - Radio Station [BM]",
+        "Cerita Rumah Hantu Ceria Popstar XTRA - SYOK Podcast [BM]",
+        "Mengubah Sejarah (MALAY) - Menulis semula cerita",
+        "Ruang Cerita ZAYAN - Radio Station [BM]",
+        "Seram - SYOK Podcast [BM]",
+        "SynapseLingo Belajar Bahasa Inggeris",
+        "Ulangan Bekpes Hot"
+      ]
+    },
+    "tgl": {
+      "train": [
+        "Pagbabago ng Kasaysayan - Muling pagsulat ng kuwento (Filipino/Tagalog)"
+      ],
+      "valid": [
+        "Pinoy Pride - Pinoy Pride"
+      ],
+      "test": [
+        "KuwenTuhanan: Kuwento at Tahanan nina Kuya Pocholo, Potpot at Junggoy",
+        "Ministry, International na Journal para sa mga Pastor (Tagalog)",
+        "Pinoy Pride - Pinoy Pride"
+      ]
+    },
+    "ara": {
+      "train": [
+        "بودكاست أريـــكة"
+      ],
+      "valid": [
+        "بودكاست إرث"
+      ],
+      "test": [
+        "بودكاست إرث",
+        "بودكاست براح",
+        "بودكاست خير جليس",
+        "بودكاست روايتهم",
+        "بودكاست مربّع | مع حاتم النجار",
+        "بودكاست وسق",
+        "سمبوسة رمضان"
+      ]
+    },
+    "hin": {
+      "train": [
+        "Big Story Hindi"
+      ],
+      "valid": [
+        "Bhagavad Gita (Hindi)"
+      ],
+      "test": [
+        "Acquired",
+        "Bhagavad Gita (Hindi)",
+        "Chanakya Neeti (Sutra Sahit)",
+        "Daybreak",
+        "Hanuman Chalisa",
+        "The Daily Brief"
+      ]
+    },
+    "por": {
+      "train": [
+        "As Notícias Mais Recentes da CBN"
+      ],
+      "valid": [
+        "CBN Primeiras Notícias - Frederico Goulart"
+      ],
+      "test": [
+        "Antena 1 - Notícias",
+        "Aventuras em Sonholândia 🌙 Histórias para Dormir",
+        "CBN Primeiras Notícias - Frederico Goulart",
+        "Noticias e Musicas",
+        "Notícias do Dia Itatiaia",
+        "Não Inviabilize apresenta: Histórias da Firma",
+        "Outras Histórias",
+        "Tilibou: histórias para dormir para crianças · histórias infantis para acalmar"
+      ]
+    },
+    "nld": {
+      "train": [
+        "Voedingsgeneeskunde podcasts"
+      ],
+      "valid": [
+        "De verhalen podcast"
+      ],
+      "test": [
+        "De verhalen podcast",
+        "Een rugzak vol verhalen",
+        "Huys der Verhalen",
+        "Ibiza Stories: De Podcast",
+        "Verhalen uit het oude theater",
+        "Verhalen van toen"
+      ]
+    },
+    "pol": {
+      "train": [
+        "Łódź+ Wiadomości"
+      ],
+      "valid": [
+        "Poznańskie Historie"
+      ],
+      "test": [
+        "Historia za historię",
+        "Milanówek - historie nieoczywiste",
+        "PKP - łączymy ludzi, miejsca i historie",
+        "Poznańskie Historie",
+        "Prawdziwe historie",
+        "The Louis Theroux Podcast",
+        "Wiadomości z Polski w prostym niemieckim"
+      ]
+    }
+  },
+  "rule": "每语种片段最多的 podcast -> train；次多 podcast 取 2 条 utt -> valid；其余 -> test"
+}

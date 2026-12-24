@@ -1,0 +1,256 @@
+{
+  "seg5s_train": {
+    "num_utts": 584,
+    "minutes": 48.6,
+    "per_language": {
+      "cmn": 40,
+      "eng": 40,
+      "yue": 40,
+      "jpn": 40,
+      "kor": 40,
+      "vie": 40,
+      "ind": 40,
+      "tha": 40,
+      "msa": 40,
+      "tgl": 35,
+      "ara": 40,
+      "hin": 40,
+      "por": 34,
+      "nld": 40,
+      "pol": 35
+    }
+  },
+  "seg5s_valid": {
+    "num_utts": 150,
+    "minutes": 12.5,
+    "per_language": {
+      "cmn": 10,
+      "eng": 10,
+      "yue": 10,
+      "jpn": 10,
+      "kor": 10,
+      "vie": 10,
+      "ind": 10,
+      "tha": 10,
+      "msa": 10,
+      "tgl": 10,
+      "ara": 10,
+      "hin": 10,
+      "por": 10,
+      "nld": 10,
+      "pol": 10
+    }
+  },
+  "seg5s_test": {
+    "num_utts": 194,
+    "minutes": 16.2,
+    "per_language": {
+      "cmn": 10,
+      "eng": 10,
+      "yue": 10,
+      "jpn": 10,
+      "kor": 10,
+      "vie": 10,
+      "ind": 9,
+      "tha": 10,
+      "msa": 35,
+      "tgl": 20,
+      "ara": 10,
+      "hin": 10,
+      "por": 15,
+      "nld": 10,
+      "pol": 15
+    }
+  },
+  "utt_test": {
+    "num_utts": 39,
+    "per_language": {
+      "cmn": 2,
+      "eng": 2,
+      "yue": 2,
+      "jpn": 2,
+      "kor": 2,
+      "vie": 2,
+      "ind": 2,
+      "tha": 2,
+      "msa": 7,
+      "tgl": 4,
+      "ara": 2,
+      "hin": 2,
+      "por": 3,
+      "nld": 2,
+      "pol": 3
+    }
+  },
+  "podcasts": {
+    "cmn": {
+      "train": [
+        "长点脑子"
+      ],
+      "valid": [
+        "【英语播客】Yeah, Why Not"
+      ],
+      "test": [
+        "【英语播客】Yeah, Why Not"
+      ]
+    },
+    "eng": {
+      "train": [
+        "The NPR Politics Podcast"
+      ],
+      "valid": [
+        "Podcast: The Ride"
+      ],
+      "test": [
+        "Podcast: The Ride"
+      ]
+    },
+    "yue": {
+      "train": [
+        "廣東話聖經故事+心靈片語 | Bible Stories+Soul Whispers in Cantonese"
+      ],
+      "valid": [
+        "點點粵：廣東話讀書會"
+      ],
+      "test": [
+        "经典粤语歌曲800首",
+        "點點粵：廣東話讀書會"
+      ]
+    },
+    "jpn": {
+      "train": [
+        "小泉進次郎のポッドキャスト"
+      ],
+      "valid": [
+        "で、売上になるんですか？～ポッドキャストとマーケの話～ #うりなる"
+      ],
+      "test": [
+        "で、売上になるんですか？～ポッドキャストとマーケの話～ #うりなる",
+        "ポッドキャストをはじめたい"
+      ]
+    },
+    "kor": {
+      "train": [
+        "닌차 - 언어 학습 팟캐스트"
+      ],
+      "valid": [
+        "아침& 뉴스, 류수민입니다"
+      ],
+      "test": [
+        "아침& 뉴스, 류수민입니다"
+      ]
+    },
+    "vie": {
+      "train": [
+        "DIALØGUE Tiếng Việt — AI Tin tức hàng ngày"
+      ],
+      "valid": [
+        "NGƯỜI VIỆT NEWS - Cập nhật những tin tức về người Việt trên toàn thế giới - WAVES"
+      ],
+      "test": [
+        "NGƯỜI VIỆT NEWS - Cập nhật những tin tức về người Việt trên toàn thế giới - WAVES"
+      ]
+    },
+    "ind": {
+      "train": [
+        "iniKaidan (cerita horror Jepang)"
+      ],
+      "valid": [
+        "Cerita Nabi dan Rasul"
+      ],
+      "test": [
+        "Cerita Nabi dan Rasul"
+      ]
+    },
+    "tha": {
+      "train": [
+        "พอดแคสต์ธรรมะ ใจบันดาลแรง"
+      ],
+      "valid": [
+        "ประเด็นวันนี้"
+      ],
+      "test": [
+        "ประเด็นวันนี้"
+      ]
+    },
+    "msa": {
+      "train": [
+        "Cerita Hantu Seram - SYOK Podcast [BM]"
+      ],
+      "valid": [
+        "Mengubah Sejarah (MALAY) - Menulis semula cerita"
+      ],
+      "test": [
+        "Berbulu dengan Burn - SYOK Podcast [BM]",
+        "Mengubah Sejarah (MALAY) - Menulis semula cerita"
+      ]
+    },
+    "tgl": {
+      "train": [
+        "Pagbabago ng Kasaysayan - Muling pagsulat ng kuwento (Filipino/Tagalog)"
+      ],
+      "valid": [
+        "Pinoy Pride - Pinoy Pride"
+      ],
+      "test": [
+        "Pinoy Pride - Pinoy Pride"
+      ]
+    },
+    "ara": {
+      "train": [
+        "بودكاست أريـــكة"
+      ],
+      "valid": [
+        "بودكاست خير جليس"
+      ],
+      "test": [
+        "بودكاست خير جليس"
+      ]
+    },
+    "hin": {
+      "train": [
+        "Big Story Hindi"
+      ],
+      "valid": [
+        "Chanakya Neeti (Sutra Sahit)"
+      ],
+      "test": [
+        "Chanakya Neeti (Sutra Sahit)"
+      ]
+    },
+    "por": {
+      "train": [
+        "As Notícias Mais Recentes da CBN"
+      ],
+      "valid": [
+        "CBN Primeiras Notícias - Frederico Goulart"
+      ],
+      "test": [
+        "CBN Primeiras Notícias - Frederico Goulart"
+      ]
+    },
+    "nld": {
+      "train": [
+        "Voedingsgeneeskunde podcasts"
+      ],
+      "valid": [
+        "De verhalen podcast"
+      ],
+      "test": [
+        "De verhalen podcast"
+      ]
+    },
+    "pol": {
+      "train": [
+        "Łódź+ Wiadomości"
+      ],
+      "valid": [
+        "Poznańskie Historie"
+      ],
+      "test": [
+        "Poznańskie Historie"
+      ]
+    }
+  },
+  "rule": "每语种片段最多的 podcast -> train；次多 podcast 取 2 条 utt -> valid；其余 -> test"
+}

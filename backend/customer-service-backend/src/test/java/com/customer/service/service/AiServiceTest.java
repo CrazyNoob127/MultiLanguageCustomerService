@@ -87,6 +87,30 @@ class AiServiceTest {
     }
 
     @Test
+    void passesThroughDetectedLanguage() throws Exception {
+        var audio = new MockMultipartFile("file", new byte[]{65, 66, 67});
+        withReply(200, """
+                {"text":"こんにちは","language_hint":"auto","audio_seconds":1.5,
+                 "transcribe_ms":234.5,"load_ms":0,"model":"nano","device":"cuda",
+                 "lid_language":"jpn","lid_language_code":"ja","lid_language_name":"日文",
+                 "lid_confidence":0.97,"lid_windows":3,"lid_window_agreement":1.0,
+                 "lid_topk":[{"language":"jpn","probability":0.97}],
+                 "asr_backend":"funasr","fallback_applied":false,"fallback_reason":null,
+                 "total_ms":300.1}
+                """, service -> {
+            var result = service.transcribe(audio, "auto");
+            assertEquals("こんにちは", result.text());
+            assertEquals("auto", result.languageHint());
+            assertEquals("jpn", result.lidLanguage());
+            assertEquals("ja", result.lidLanguageCode());
+            assertEquals("日文", result.lidLanguageName());
+            assertEquals(0.97, result.lidConfidence());
+            assertEquals("funasr", result.asrBackend());
+            assertFalse(result.fallbackApplied());
+        });
+    }
+
+    @Test
     void rejectsBadUploadsAndHandlesAsrErrors() throws Exception {
         var audio = new MockMultipartFile("file", new byte[]{1});
         withReply(422, "{\"detail\":\"录音不能超过 30 秒\"}", service -> {

@@ -1,10 +1,11 @@
 # 多语言智能语音客服系统
 
-对着网页说一句话（中文、英语、日语、韩语、西班牙语、法语、德语、俄语都行），系统在**本机**把语音转成文字，你核对后再发送，本地大模型用你选的语言给出客服答复，对话同时存进本机数据库。除首次下载依赖和模型外，识别与生成都不需要联网。
+对着网页说一句话（中、英、日、粤等 15 个语种），系统在**本机**先做**语种识别（LID）**，再按语种路由到对应的 FunASR 模型转成文字；你核对后发送，本地大模型用你选的语言给出客服答复，对话同时存进本机数据库。除首次下载依赖和模型外，识别与生成都不需要联网。
 
-- 语音识别：本地 Hugging Face **Whisper large-v3-turbo**（默认），也可一键切回 **FunASR**
+- 语音识别：**wav2vec2 LID（15 类）+ FunASR `Fun-ASR-MLT-Nano-2512` 路由**为主链路，Whisper large-v3-turbo 作兜底
 - 文字回复：本机 **Ollama + qwen3:4b**
 - 网页：Vue 3 + Vite；业务后端：Spring Boot（Java 21）；数据库：MySQL 8
+- 全景说明（采集、训练、权重与日志位置）见 **[README-项目总览.md](README-项目总览.md)**；流水线细节见 [docs/lid-asr-pipeline.md](docs/lid-asr-pipeline.md)
 
 > **这份文档写给第一次接触本项目、也不熟悉 Python / Java / 数据库的人。**
 > 请按 **第 2 章 → 第 3 章 → 第 4 章 → 第 5 章** 的顺序做，每一步都写了"输入什么命令"和"应该看到什么"。命令里的路径请换成你自己电脑上的实际位置。
@@ -120,7 +121,7 @@ Final_exam\
     └── MultiLanguageCustomerService\       ← 项目根目录，即本文件所在目录
         ├── ai-service\                     ← Python：语音识别、意图、知识库、回复
         ├── backend\customer-service-backend\ ← Java：接口、数据库、转发
-        ├── frontend\                        ← 网页：录音、聊天、八语界面
+        ├── frontend\                        ← 网页：录音、聊天、15 语界面（LID 15 类）
         ├── scripts\                         ← 启动、退出脚本
         ├── database\init.sql                ← 建库脚本
         ├── docs\                            ← 演示音频、联调记录
@@ -525,10 +526,16 @@ Set-Location -LiteralPath $proj
 curl.exe -sS -F "file=@docs/demo-audio/zh-tracking.wav" -F "language=zh" "http://127.0.0.1:8080/api/asr/transcribe"
 ```
 
-经 Java 转发后的返回（字段为驼峰式）：
+经 Java 转发后的返回（字段为驼峰式；下面是手选 `language=zh`，所以没有 `lid*` 字段）：
 
 ```json
-{"text":"请问,我在哪里可以查看订单的物流进度?","languageHint":"zh","audioSeconds":5.493,"transcribeMs":5721.1,"loadMs":10189.1,"model":"whisper-large-v3-turbo","device":"cpu"}
+{"text":"请问,我在哪里可以查看订单的物流进度?","languageHint":"zh","audioSeconds":5.493,"transcribeMs":5721.1,"loadMs":10189.1,"model":"whisper-large-v3-turbo","device":"cpu","lidLanguage":null,"lidLanguageCode":null,"lidLanguageName":null,"lidConfidence":null,"lidWindowAgreement":null,"asrBackend":"whisper","fallbackApplied":false,"fallbackReason":null}
+```
+
+把 `-F "language=zh"` 换成 `-F "language=auto"`，语种由 LID 判断，返回里就带上识别出的语种：
+
+```json
+{"text":"请问我在哪里可以查看订单的物流进度？","languageHint":"auto","model":"Fun-ASR-MLT-Nano-2512","device":"cuda","lidLanguage":"cmn","lidLanguageCode":"zh","lidLanguageName":"中文","lidConfidence":0.9999,"lidWindowAgreement":1.0,"asrBackend":"funasr","fallbackApplied":false,"fallbackReason":null}
 ```
 
 | 关注字段 | 含义 |
@@ -538,6 +545,11 @@ curl.exe -sS -F "file=@docs/demo-audio/zh-tracking.wav" -F "language=zh" "http:/
 | `device` | `cuda` 或 `cpu` |
 | `loadMs` | 首次调用包含加载权重的时间；再次请求通常为 `0` |
 | `transcribeMs` | 纯推理耗时 |
+| `lidLanguage` / `lidLanguageCode` / `lidLanguageName` | **识别出的语种**（ISO-639-3 / 两位代码 / 中文名），只有 `language=auto` 才有 |
+| `lidConfidence` / `lidWindowAgreement` | LID 置信度与多窗口一致率 |
+| `fallbackApplied` / `fallbackReason` | 置信度不足时是否回退到兜底语种及原因 |
+
+`languageHint` 只是回传你选的值，语种结论看 `lid*`；显式传 `zh`/`en`/`ja` 时会跳过 LID，`lid*` 为空。
 
 需要绕过 Java 排查时，把地址换成 `http://127.0.0.1:8000/ai/asr/transcribe`，Python 原生字段是下划线式（`load_ms`、`transcribe_ms`、`language_hint`）。
 
@@ -547,7 +559,7 @@ curl.exe -sS -F "file=@docs/demo-audio/zh-tracking.wav" -F "language=zh" "http:/
 
 1. 打开 <http://127.0.0.1:5173/>，点左侧"新建会话"。右上角选"界面与回复语言"（八种可选），输入框上方选"识别语种"。
 2. 允许浏览器使用麦克风，点"开始录音"，说完点停止；或直接点"上传音频"选下面的示例文件。
-3. 核对输入框里的文字（这就是识别结果，可手动改）。点"发送消息"或按 `Ctrl + Enter`。
+3. 核对输入框里的文字（这就是识别结果，可手动改）。选"自动识别"时，文字上方会标注**识别出的语种**（名称 + 代码 + 置信度，例如"识别出的语种 日本語 ja 97%"）；置信度不足回退兜底语种时会额外提示。点"发送消息"或按 `Ctrl + Enter`。
 4. 确认回复逐字出现；刷新页面后重新打开该会话，检查问题和回复都在（说明写进了 MySQL）。
 5. 鼠标移到右侧历史会话上，点垃圾桶并在弹窗确认，即可删除该会话及其全部消息。
 
@@ -701,38 +713,51 @@ $env:OLLAMA_MODEL = 'qwen3:8b'; .\启动客服.cmd  # 一键启动时生效
 
 ```text
 MultiLanguageCustomerService\
-├── ai-service\                        # Python 服务（FastAPI）
+├── ai-service\                        # Python 服务（FastAPI，8000）
 │   ├── app\
 │   │   ├── main.py                    # 健康检查、聊天/流式聊天、Ollama 调用
-│   │   ├── asr.py                     # 本地识别封装（Whisper / FunASR），可单独命令行运行
+│   │   ├── asr.py                     # 识别封装（Whisper / FunASR），可命令行单独运行
 │   │   ├── asr_api.py                 # /ai/asr/transcribe 上传转写接口
+│   │   ├── asr_pool.py                # FunASR 模型池：按语种路由 + 实例缓存
+│   │   ├── audio_utils.py             # 统一预处理（单声道 / 16 kHz / 限长 / 静音检查）
+│   │   ├── config.py                  # 配置加载（JSON + 环境变量覆盖）
+│   │   ├── lid\recognizer.py          # LID 推理封装（进程内单例）
+│   │   ├── pipeline\                  # LID → 语种映射 → FunASR 路由编排；python -m app.pipeline
 │   │   ├── intent.py                  # 七类意图的规则基线（八语）
-│   │   ├── knowledge.py               # 八语业务指引与检索
+│   │   ├── knowledge.py               # 业务指引与检索（8 语词条，15 语清单回退英文）
 │   │   └── collection.py              # 自采语音清单检查工具
+│   ├── configs\lid_asr.json           # LID 与路由的唯一配置（模型路径、15 语映射、阈值、兜底）
 │   ├── tests\                         # 单元测试（unittest）
 │   └── requirements.txt
-├── backend\customer-service-backend\  # Java 服务（Spring Boot 4 / JDK 21）
+├── backend\customer-service-backend\  # Java 服务（Spring Boot 4 / JDK 21，8080）
 │   ├── src\main\java\...\controller\  # ChatController、AsrController、SystemController
 │   ├── src\main\resources\application.yml   # 端口、数据库、AI 地址与超时
 │   ├── mvnw.cmd                        # Maven Wrapper，无需另装 Maven
 │   └── pom.xml
-├── frontend\                          # 网页（Vue 3 + Vite + Element Plus）
+├── frontend\                          # 网页（Vue 3 + Vite + Element Plus，5173）
 │   ├── src\App.vue                     # 主界面、录音、会话列表
 │   ├── src\api\chat.js                 # 后端地址 http://127.0.0.1:8080/api
 │   ├── src\uiLanguage.js               # 八种界面语言登记表
-│   ├── src\locales\                    # 八语词条（zh/en/ja/ko/es/fr/de/ru.js）
+│   ├── src\locales\                    # 词条（zh/en/ja/ko/es/fr/de/ru.js；识别语种清单为 LID 15 类）
 │   └── dist\                           # 执行 npm run build 后生成（构建产物，仓库不收录）
+├── fairseq_lid\                        # LID 训练/推理代码与实验记录（checkpoints、runs、data_lid_aug 不入库）
+│   ├── train_lid.py / eval_ckpt.py / infer_lid.py / prepare_lid_data.py
+│   ├── fairseq_bootstrap.py            # Python 3.14 × fairseq 0.12 兼容垫片
+│   └── README.md                       # 四组训练实验与结论
+├── data\                               # 15 语种数据集（音频与清单不入库，仅 README.md 随仓库分发）
+├── docs\                               # demo-audio 演示音频、records 联调记录、lid-asr-pipeline.md、document 报告
 ├── scripts\Start-Services.ps1          # 一键启动脚本
 ├── scripts\Stop-Services.ps1           # 一键退出脚本
 ├── 启动客服.cmd / 退出客服.cmd          # 双击入口，转调上面的 ps1
 ├── database\init.sql                   # 只创建库，表由 JPA 生成
-├── docs\                               # 三个演示音频、转写记录、联调记录 JSON
 ├── collection\                          # 自采语音登记模板与说明
-├── models\                              # 预留空目录，当前代码不从这读任何模型
-└── 注.txt                               # 数据来源说明
+├── models\w2v_base_lid15_v2\            # 交付的 LID 权重目录（体积大，不入库，按文档本地放置）
+├── AudioSpider\                         # 采集链路，独立仓库（yinhao0214/AudioSpider），本仓库不收录
+├── README-项目总览.md                   # 全景说明：复现、训练、推理、日志位置
+└── README.md                            # 本文件：零基础安装与排错手册
 ```
 
-根目录里的 `.docx`、`.rar` 是报告与打包备份，**运行系统用不到**。
+`docs\document\` 里是课程报告，`*.rar` / `*.docx` 是打包备份，**运行系统用不到**，都已在 `.gitignore` 中排除。
 
 ---
 
@@ -778,13 +803,42 @@ MultiLanguageCustomerService\
 
 ## 12. 数据、隐私与已知限制
 
-- **演示音频**在 [docs/demo-audio](docs/demo-audio)，转写基线记录在同目录 `transcripts.json`；`docs\*.json` 是各阶段联调记录，可作为别人复现时的对照。
-- **数据来源**：训练/评测用的公开语音数据来自 ModelScope 公开数据集，各语种各取 100 条、按 9:1 划分训练与测试（详见 `注.txt`）。Fairseq / FunASR / Whisper 三个方向的微调仅用于实验展示，**实际运行不使用微调模型**。
+- **演示音频**在 [docs/demo-audio](docs/demo-audio)，转写基线记录在同目录 `transcripts.json`；`docs\records\` 里是各阶段联调记录（含一条完整语音链路的时间线与截图），可作为别人复现时的对照。
+- **数据来源**：训练/评测用的公开语音数据来自 ModelScope 公开数据集，各语种各取 100 条、按 9:1 划分训练与测试。本仓库还带一份自采 15 语种数据集说明（186 条片段 / 77.3 分钟 / 33 档播客），见 [data/README.md](data/README.md)；音频本体不入库。Fairseq / FunASR / Whisper 三个方向的微调仅用于实验展示，**实际运行不使用微调模型**（LID 用的 `models\w2v_base_lid15_v2` 是交付权重，需自行放置）。
 - **自采数据**：如需自己录音，按 [collection/README.md](collection/README.md) 建 `collection/private/manifest.csv`，务必先取得授权、脱敏，原始授权书不要放进项目。
 - **隐私**：系统只在本机跑，但没有账号体系，数据库也是明文。**不要录入真实姓名、订单号、手机号、密码或验证码**。
 - **并发**：语音识别在同一把锁内串行复用一份权重，多人同时上传会排队。
-- **已知小问题**：`ai-service\tests` 里 `test_asr_api.py` 的两个用例在 pydantic 2.14 下会失败（测试桩没有设置模型名字符串），属于测试代码问题，不影响服务运行。其余测试可按文件单独运行，例如：
+- **已知小问题**：`ai-service\tests` 里的测试可按文件单独运行，例如：
   ```powershell
   Set-Location -LiteralPath "$proj\ai-service"
   python -m unittest tests/test_intent.py tests/test_knowledge.py
   ```
+  （`test_asr_api.py` 在 pydantic 2.14 下曾有两个用例因测试桩没给模型名字符串而失败，已在 `asr_api.py` 里做字符串强转修掉，现在 `discover` 全绿。）
+
+---
+
+## 13. 语种识别（LID）+ FunASR 模型路由（新增）
+
+现在上传音频不必再手动选语种：`language=auto` 会**先做语种识别，再按语种路由到对应的 FunASR 模型**，返回结构和耗时都能看到。
+
+```text
+音频 → 统一 16 kHz 单声道 → LID（15 类，5s 窗/1s 跳）→ 语种映射 → FunASR 模型路由 → 识别文本
+                                        ↓ 低置信度
+                                   兜底到中文并打 WARNING
+```
+
+常用命令（在 `ai-service` 目录下）：
+
+```powershell
+python -m app.pipeline ..\docs\demo-audio\zh-tracking.wav          # 自动判语种
+python -m app.pipeline ..\docs\demo-audio\en-damage.wav --verbose  # 带详细日志
+python -m app.pipeline a.wav --language en --json-only             # 指定语种、只出 JSON
+```
+
+- 配置只有一个文件：`ai-service\configs\lid_asr.json`（模型路径、15 语种映射、路由表、阈值、兜底语种），也能用环境变量覆盖。
+- 主后端是 FunASR `Fun-ASR-MLT-Nano-2512`（31 语种，覆盖 LID 全部 15 类），Whisper 保留为兜底。
+- 本地已补下 `model.pt`（约 1.9 GB，此前只有 107 MB 的未完成文件）；模型缺失时会自动降级到 Whisper 并记录原因。
+- 单次调用 0.5～1.2 秒（冷启动约 30～40 秒），模型实例缓存复用，`load_ms=0` 表示命中缓存。
+
+细节（文件清单、配置项、新增语种、兜底规则、已知精度限制）见 **[docs/lid-asr-pipeline.md](docs/lid-asr-pipeline.md)**。
+

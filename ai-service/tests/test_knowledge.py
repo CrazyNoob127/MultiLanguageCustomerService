@@ -4,6 +4,8 @@ import unittest
 
 from fastapi import HTTPException
 
+from app.intent import Intent
+from app.knowledge import ARTICLES
 from app.main import ChatRequest, search_knowledge
 
 
@@ -27,20 +29,29 @@ class KnowledgeTests(unittest.TestCase):
                     self.assertEqual(result.article.language, code)
                     self.assertIn(term, result.article.text)
 
-    def test_added_languages_return_their_own_article(self):
-        cases = [
-            ("배송 현황은 어디에서 확인할 수 있나요?", "ko", "배송 현황"),
-            ("¿Dónde puedo ver el estado del envío?", "es", "seguimiento"),
-            ("Où puis-je suivre ma commande ?", "fr", "suivi"),
-            ("Wo kann ich den Lieferstatus sehen?", "de", "Sendungsverfolgung"),
-            ("Где посмотреть статус доставки?", "ru", "статус доставки"),
-        ]
-        for message, code, term in cases:
+    def test_korean_returns_its_own_article(self):
+        result = search_knowledge(ChatRequest(
+            message="배송 현황은 어디에서 확인할 수 있나요?", reply_language="ko",
+        ))
+        self.assertEqual(result.article.id, "shipping.tracking")
+        self.assertEqual(result.article.language, "ko")
+        self.assertIn("배송 현황", result.article.text)
+
+    def test_retained_article_fields_stay_in_dictionary(self):
+        """es / fr / de / ru 已退出回复语言清单，但词条字段仍保留在知识库中，不被删除或改写。"""
+        for code, term in (("es", "seguimiento"), ("fr", "suivi"),
+                           ("de", "Sendungsverfolgung"), ("ru", "статус доставки")):
             with self.subTest(code=code):
-                result = search_knowledge(ChatRequest(message=message, reply_language=code))
+                self.assertIn(term, getattr(ARTICLES[Intent.TRACKING], code))
+
+    def test_new_lid_language_falls_back_to_english_article(self):
+        """yue / vi / id / th / ms / tl / ar / hi / pt / nl / pl 没有词条字段，正文回退英文并如实标注。"""
+        for code in ("yue", "vi", "id", "th", "ms", "tl", "ar", "hi", "pt", "nl", "pl"):
+            with self.subTest(code=code):
+                result = search_knowledge(ChatRequest(message="Where is my order?", reply_language=code))
                 self.assertEqual(result.article.id, "shipping.tracking")
-                self.assertEqual(result.article.language, code)
-                self.assertIn(term, result.article.text)
+                self.assertEqual(result.article.language, "en")
+                self.assertIn("tracking", result.article.text)
 
     def test_history_follow_up_then_topic_change(self):
         history = [

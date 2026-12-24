@@ -52,6 +52,8 @@ export default {
   send: '전송',
   voice: '음성 입력',
   speechLanguage: '음성 인식 언어',
+  detectedLanguage: '인식된 언어',
+  lowConfidence: '신뢰도가 낮아 대체 언어로 처리했습니다',
   auto: '자동 감지',
   record: '녹음 시작',
   upload: '오디오 업로드',
